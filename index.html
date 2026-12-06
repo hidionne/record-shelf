@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Record shelf</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <video id="cam" playsinline muted></video>
+  <div class="floor" aria-hidden="true"></div>
+
+  <!-- The record on the "platter" (the platter is you). -->
+  <div class="disc" id="disc" aria-hidden="true">
+    <div class="spin" id="spin"><div class="label" id="label"></div></div>
+    <div class="sheen"></div>
+  </div>
+
+  <div class="scene" id="scene" aria-label="Record shelf"></div>
+
+  <div class="shelf" aria-hidden="true">
+    <div class="shelf-top" id="shelf-top"></div>
+    <div class="shelf-front" id="shelf-front"></div>
+  </div>
+
+  <svg class="arm" id="arm" aria-hidden="true"></svg>
+
+  <section class="controls" id="controls" aria-label="Turntable controls">
+    <div class="col">
+      <button class="lever" data-ctl="cue" id="cue" aria-pressed="false" aria-label="Cue: lift or lower the needle">
+        <i></i><span>Cue</span>
+      </button>
+      <div class="speeds">
+        <button class="speed on" data-ctl="rpm33" id="rpm33" aria-pressed="true"><b></b>33</button>
+        <button class="speed" data-ctl="rpm45" id="rpm45" aria-pressed="false"><b></b>45</button>
+      </div>
+      <button class="startstop" data-ctl="start" id="startstop" aria-pressed="false">
+        <b></b><span>Start · Stop</span>
+      </button>
+    </div>
+    <div class="col">
+      <div class="knob-wrap">
+        <div class="knob" data-ctl="volume" id="volume" role="slider" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85" tabindex="0">
+          <i></i>
+        </div>
+        <span>Volume</span>
+      </div>
+      <div class="pitch">
+        <div class="ticks"></div>
+        <div class="track" data-ctl="pitch" id="pitch" role="slider" aria-label="Pitch" aria-valuemin="-8" aria-valuemax="8" aria-valuenow="0" tabindex="0">
+          <div class="fader" id="fader"></div>
+        </div>
+        <span id="pitch-val">0.0%</span>
+        <span>Pitch</span>
+      </div>
+    </div>
+  </section>
+
+  <p class="caption" id="caption" aria-live="polite"></p>
+
+  <canvas id="ink" aria-hidden="true"></canvas>
+
+  <button class="start" id="start" type="button">Start camera</button>
+  <p class="notice" id="notice" role="alert"></p>
+
+  <aside class="help" id="help" hidden>
+    <p>Point at a record to flip it up. Pinch to pick it up, lift it above the shelf and open your fingers to play it. Flick sideways to scroll. Pinch a control to press it; pinch and move up or down on the pitch or volume.</p>
+    <ul>
+      <li><kbd>R</kbd> drop the records again</li>
+      <li><kbd>N</kbd> drop the last record now</li>
+      <li><kbd>←</kbd> <kbd>→</kbd> then <kbd>Enter</kbd> play without your hand</li>
+      <li><kbd>C</kbd> show or hide the controls</li>
+      <li><kbd>S</kbd> landing sounds on or off</li>
+      <li><kbd>T</kbd> song name on or off</li>
+      <li><kbd>K</kbd> hand dots on or off</li>
+      <li><kbd>F</kbd> full screen</li>
+      <li><kbd>H</kbd> close this</li>
+    </ul>
+  </aside>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #1c1a18;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+body.hand { cursor: none; }
+
+#cam {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+.floor {
+  position: fixed; left: 0; right: 0; bottom: 0; height: 45vh;
+  background: linear-gradient(to bottom, transparent, rgb(0 0 0 / .3) 70%, rgb(0 0 0 / .45));
+  pointer-events: none;
+}
+
+/* ---------- The vinyl being played ---------- */
+.disc {
+  position: fixed; left: 0; top: 0;
+  width: var(--D); height: var(--D);
+  border-radius: 50%;
+  z-index: 2;
+  opacity: 0;
+  will-change: transform;
+  filter: drop-shadow(0 calc(var(--D) * .025) calc(var(--D) * .04) rgb(0 0 0 / .55));
+  pointer-events: none;
+}
+.spin {
+  position: absolute; inset: 0; border-radius: 50%;
+  background:
+    radial-gradient(circle closest-side, transparent 0 33.4%, #171717 34% 36.6%, transparent 37.4% 95.2%, #0a0a0a 95.8% 98.4%, #2b2b2b 99% 100%, transparent 100%),
+    repeating-radial-gradient(circle closest-side, rgb(255 255 255 / .055) 0 .5px, transparent .9px 2.3px),
+    radial-gradient(circle closest-side, #111 0 100%, transparent 100%);
+}
+.label {
+  position: absolute; left: 33%; top: 33%; width: 34%; height: 34%;
+  border-radius: 50%;
+  background: #333 center / cover;
+  box-shadow: 0 0 0 calc(var(--D) * .003) rgb(0 0 0 / .6);
+}
+.label::after {
+  content: ""; position: absolute; left: 47%; top: 47%; width: 6%; height: 6%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f4f4f4, #9a9a9a 60%, #5a5a5a);
+}
+/* Light catching the grooves. It stays put while the record turns. */
+.sheen {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from 25deg, transparent 0 5%, rgb(255 255 255 / .2) 9%, transparent 14% 50%, rgb(255 255 255 / .14) 57%, transparent 63%);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 0 37%, #000 38% 99%, transparent 100%);
+          mask: radial-gradient(circle closest-side, transparent 0 37%, #000 38% 99%, transparent 100%);
+  mix-blend-mode: screen;
+}
+
+/* ---------- Records (sleeves) ---------- */
+.scene {
+  position: fixed; inset: 0;
+  perspective: 2600px;
+  perspective-origin: 50% 55%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  z-index: 3;
+}
+.rec {
+  position: absolute; left: 0; top: 0;
+  width: var(--P); height: var(--P);
+  transform-style: preserve-3d;
+  will-change: transform;
+  visibility: hidden;
+}
+.rec.shown { visibility: visible; }
+.sleeve {
+  position: absolute; inset: 0;
+  background: #222 center / cover;
+  border-radius: .4%;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08), inset 0 0 calc(var(--P) * .04) rgb(0 0 0 / .25);
+}
+.edge {
+  position: absolute; top: 0; height: 100%;
+  width: calc(var(--P) * .022);
+  background-size: auto 100%;
+  filter: brightness(.55) saturate(.9);
+}
+.edge.r { background-position: right center; left: 100%; transform-origin: left center; transform: rotateY(90deg); }
+.edge.l { background-position: left center; right: 100%; transform-origin: right center; transform: rotateY(-90deg); }
+
+/* ---------- The shelf ---------- */
+.shelf {
+  position: fixed; left: 0; right: 0;
+  top: var(--shelfY, 88vh);
+  z-index: 2;
+  pointer-events: none;
+}
+.shelf-top {
+  position: absolute; left: -3vw; right: -3vw; top: -2vh; height: 4vh;
+  background: #b4895a center / auto 100% repeat-x;
+  transform: perspective(60vh) rotateX(52deg);
+  transform-origin: 50% 100%;
+}
+.shelf-top::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(30 15 5 / .55), rgb(30 15 5 / .15) 45%, rgb(255 240 220 / .08)),
+    linear-gradient(to bottom, transparent 92%, rgb(255 236 210 / .45));
+}
+.shelf-front {
+  position: absolute; left: -3vw; right: -3vw; top: 2vh; height: 5.2vh;
+  background: #8e6238 center / auto 100% repeat-x;
+  box-shadow: 0 2.2vh 3.5vh rgb(0 0 0 / .5), 0 .6vh 1vh rgb(0 0 0 / .35);
+}
+.shelf-front::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(255 238 214 / .5) 0, rgb(255 238 214 / .12) 3%, transparent 9%),
+    linear-gradient(to bottom, transparent 70%, rgb(20 10 2 / .4));
+}
+
+/* ---------- Tonearm ---------- */
+.arm { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; overflow: visible; }
+
+/* ---------- Controls ---------- */
+.controls {
+  position: fixed; z-index: 6;
+  right: 3vw; top: 7vh;
+  display: flex; gap: 3.2vh; align-items: flex-start;
+  transition: opacity .5s;
+}
+.controls.hidden { opacity: 0; pointer-events: none; }
+.controls .col { display: flex; flex-direction: column; align-items: center; gap: 3vh; }
+:where(.controls button) {
+  font: inherit; color: inherit; border: 0; cursor: pointer; background: none;
+}
+.controls :focus-visible { outline: 2px solid #ffd27a; outline-offset: 4px; }
+.controls span {
+  display: block; text-align: center;
+  font-size: 1.15vh; letter-spacing: .14em; text-transform: uppercase; font-weight: 600;
+  color: rgb(255 255 255 / .85); text-shadow: 0 1px 3px rgb(0 0 0 / .6);
+}
+
+/* Metal shared by caps and knobs. */
+.brushed {
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / .05) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #f2f2f0, #c8c8c4 48%, #a9a9a5 52%, #d4d4d0);
+}
+
+.startstop {
+  width: 11vh; height: 7.5vh; border-radius: .6vh;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / .05) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #ececea, #c4c4c0 50%, #b0b0ac 51%, #d0d0cc);
+  box-shadow: 0 .5vh 0 #6f6f6c, 0 .9vh 1.6vh rgb(0 0 0 / .5), inset 0 1px 0 #fff;
+  display: grid; place-items: center; align-content: center; gap: .8vh;
+  transition: transform .08s, box-shadow .08s;
+}
+.startstop span { color: #2a2a2a; text-shadow: none; font-size: 1.05vh; }
+.startstop b {
+  width: 1vh; height: 1vh; border-radius: 50%;
+  background: #5a1d14; box-shadow: inset 0 1px 2px rgb(0 0 0 / .6);
+}
+.startstop.on b { background: #ff5a3c; box-shadow: 0 0 1vh #ff5a3c, inset 0 1px 1px rgb(255 255 255 / .5); }
+
+.speeds { display: flex; gap: 1vh; }
+.speed {
+  width: 5vh; height: 3.6vh; border-radius: .5vh;
+  background: linear-gradient(#3a3a3a, #1f1f1f);
+  box-shadow: 0 .35vh 0 #0d0d0d, 0 .7vh 1.2vh rgb(0 0 0 / .45), inset 0 1px 0 rgb(255 255 255 / .15);
+  font-size: 1.4vh !important; font-weight: 600; color: #d8d8d8 !important;
+  position: relative;
+  transition: transform .08s, box-shadow .08s;
+}
+.speed b {
+  position: absolute; left: 50%; top: -1.3vh; translate: -50% 0;
+  width: .8vh; height: .8vh; border-radius: 50%; background: #3b2a12;
+}
+.speed.on b { background: #ffb43c; box-shadow: 0 0 .9vh #ffb43c; }
+
+.controls .pressed { transform: translateY(.3vh); box-shadow: 0 .15vh 0 #555, 0 .3vh .6vh rgb(0 0 0 / .4) !important; }
+.controls .hot { filter: brightness(1.12); }
+
+.lever {
+  width: 5.5vh; height: 9vh; position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: .8vh;
+}
+.lever::before { /* slot */
+  content: ""; position: absolute; top: .5vh; left: 50%; translate: -50% 0;
+  width: 1.1vh; height: 5.5vh; border-radius: 1vh;
+  background: #141414; box-shadow: inset 0 1px 3px #000, 0 1px 0 rgb(255 255 255 / .15);
+}
+.lever i {
+  position: absolute; left: 50%; top: 4.3vh; translate: -50% 0;
+  width: 4.6vh; height: 1.8vh; border-radius: .5vh;
+  background: linear-gradient(#f0f0ee, #b9b9b5);
+  box-shadow: 0 .4vh .8vh rgb(0 0 0 / .5), inset 0 1px 0 #fff;
+  transition: top .35s cubic-bezier(.3, .1, .2, 1);
+}
+.lever.up i { top: .2vh; }
+
+.knob-wrap { display: flex; flex-direction: column; align-items: center; gap: 1.2vh; }
+.knob {
+  width: 9vh; height: 9vh; border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 58%, rgb(0 0 0 / .25) 60%, transparent 62%),
+    conic-gradient(from 0deg, #e8e8e6, #9d9d99, #f2f2f0, #8f8f8b, #e6e6e4, #a3a39f, #f0f0ee, #959591, #e8e8e6);
+  box-shadow: 0 .8vh 1.6vh rgb(0 0 0 / .55), inset 0 0 0 .25vh #d9d9d6, 0 0 0 .5vh rgb(20 20 20 / .85);
+  position: relative; cursor: ns-resize;
+}
+.knob i {
+  position: absolute; left: 50%; top: 8%; width: .5vh; height: 2.4vh; translate: -50% 0;
+  border-radius: .3vh; background: #1a1a1a;
+}
+
+.pitch { display: grid; grid-template-columns: auto auto; column-gap: .8vh; row-gap: 1vh; justify-items: center; }
+.pitch .ticks {
+  width: 1.2vh; height: 26vh;
+  background: repeating-linear-gradient(to bottom, rgb(255 255 255 / .75) 0 1px, transparent 1px calc(26vh / 16));
+  -webkit-mask: linear-gradient(to right, #000 55%, transparent 55%);
+  mask: linear-gradient(to right, #000 55%, transparent 55%);
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / .6));
+}
+.pitch .track {
+  width: 4.2vh; height: 26vh; position: relative; cursor: ns-resize;
+}
+.pitch .track::before { /* slot */
+  content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: .9vh; translate: -50% 0;
+  border-radius: 1vh; background: #111; box-shadow: inset 0 1px 3px #000, 0 0 0 1px rgb(255 255 255 / .08);
+}
+.pitch .track::after { /* centre detent */
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #6fd36a; box-shadow: 0 0 6px #6fd36a;
+}
+.fader {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  width: 4.2vh; height: 2.6vh; border-radius: .4vh;
+  background:
+    linear-gradient(to bottom, transparent 46%, #222 46% 54%, transparent 54%),
+    linear-gradient(180deg, #f0f0ee, #c2c2be 50%, #a8a8a4 51%, #cfcfcb);
+  box-shadow: 0 .6vh 1vh rgb(0 0 0 / .55), inset 0 1px 0 #fff;
+  z-index: 1;
+}
+.pitch span:nth-of-type(1) { grid-column: 1 / -1; font-variant-numeric: tabular-nums; letter-spacing: .04em; font-size: 1.3vh; }
+.pitch span:nth-of-type(2) { grid-column: 1 / -1; }
+
+/* ---------- Song name ---------- */
+.caption {
+  position: fixed; z-index: 4;
+  left: var(--capX, 12vw); top: var(--capY, 62vh);
+  translate: -50% 0;
+  white-space: nowrap;
+  font-size: max(14px, 1.7vh);
+  text-shadow: 0 1px 8px rgb(0 0 0 / .55);
+  opacity: 0; transition: opacity .8s;
+  pointer-events: none;
+}
+.caption.on { opacity: 1; }
+.caption b { font-weight: 600; }
+.caption span { opacity: .75; margin-left: .6em; }
+
+#ink { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 10; pointer-events: none; }
+
+/* ---------- Start and help ---------- */
+.start {
+  position: fixed; left: 50%; top: 42%; translate: -50% -50%; z-index: 20;
+  font: inherit; font-size: 16px; font-weight: 600;
+  padding: 14px 26px; border: 0; border-radius: 999px;
+  background: #fff; color: #111; cursor: pointer;
+}
+.start:focus-visible { outline: 3px solid #9cc7ff; outline-offset: 3px; }
+.start[hidden] { display: none; }
+.notice {
+  position: fixed; left: 50%; top: calc(42% + 44px); translate: -50% 0; z-index: 20;
+  font-size: 14px; color: #ffd2cc; text-align: center; max-width: 360px;
+}
+.help {
+  position: fixed; left: 20px; bottom: 20px; z-index: 20; width: 320px;
+  padding: 16px 18px; border-radius: 12px;
+  background: rgb(20 18 16 / .82); backdrop-filter: blur(10px);
+  font-size: 13px; line-height: 1.5; color: rgb(255 255 255 / .85);
+}
+.help ul { list-style: none; margin-top: 10px; display: grid; gap: 3px; }
+kbd {
+  font: inherit; font-size: 11px; display: inline-block; min-width: 18px; text-align: center;
+  padding: 0 5px; border-radius: 4px; border: 1px solid rgb(255 255 255 / .3);
+}

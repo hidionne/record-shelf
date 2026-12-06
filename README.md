@@ -1,0 +1,40 @@
+# Record shelf
+
+Your camera fills a landscape screen. Records fall from the top and land on a shelf along the
+bottom third. You point at them with your hand, pinch one to pick it up, lift it and let go to play
+it as a spinning vinyl. After three records, The Art of Loving drops onto the shelf; play it fourth
+for I've Seen It.
+
+## Run it
+
+```
+cd "/Users/dionnezeng/Desktop/Hobbies/memory portal"
+python3 tools/serve.py
+```
+
+Open http://localhost:8765 in Chrome or Safari (not the browser inside the Claude app, which blocks cameras),
+click **Start camera** and allow the camera.
+
+## Using your hand
+- Point (index finger) at the shelf: the record under your finger flips up
+- Flick sideways fast over the shelf to scroll; hold near either end to scroll slowly. The shelf loops, so it never runs out
+- Touch thumb and index fingertips together and hold for a beat to pick a record up (the ring round your finger fills; it's a grab when it's full). Lift it above the shelf, then spread your fingers wide to drop it on the player: the song starts straight away, at its chorus
+- The sleeve moves to the left, the vinyl slides out and spins, and the tonearm swings over and drops the needle
+- Pinch the sleeve or the vinyl to take the record off
+
+## Turntable controls (right side)
+Pinch a control with your hand, or click it:
+Start · Stop (the record spins down and the song slows with it), 33 / 45, Cue (lift or lower the needle),
+Pitch (pinch and move up or down, ±8%), Volume (pinch and move up or down).
+
+The mouse works the same way (click and drag) if your hand isn't in view.
+
+## Keys
+R drop the records again (start recording first, then press R) · N drop the last record now ·
+← → then Enter play without your hand · C hide the controls · S landing and needle sounds · T song name ·
+K hand dots · F full screen · H help
+
+## Changing things
+- `config.js`: lean angle, when the final record drops, sounds and song name on or off
+- `albums.txt`: the records (`Album — Artist — Song`), then run `python3 tools/build_data.py`. It listens to each 30-second preview and starts the song at its biggest part (saved in `tools/hooks.json`). To pick the start yourself, add seconds into the preview as a fourth field: `Angel — Lizzy McAlpine — Over country — 8.5`. The shelf is shuffled each time so the same artist never sits close together
+  Gracie Abrams' *Daughter from Hell* is always left out.
