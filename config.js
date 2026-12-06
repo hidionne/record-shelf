@@ -6,7 +6,10 @@ window.SHELF_CONFIG = {
   // How long after the last of those starts playing before it drops (ms).
   finalDropDelay: 2500,
 
-  // Seconds to wait after the camera turns on before the records fall.
+  // Records fall when you snap your fingers (middle finger meets thumb).
+  // Set to false to have them fall by themselves after dropDelay.
+  dropOnSnap: true,
+  // Seconds to wait before the records fall when they don't wait for a snap.
   dropDelay: 1.2,
 
   // Angle the records lean on the shelf. 90 = only the spine shows, 0 = cover faces you.

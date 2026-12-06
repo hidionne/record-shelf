@@ -184,7 +184,9 @@ function reset() {
   hover = keyHover = -1;
   plays = 0;
   finalDropped = false;
-  dropAll(C.dropDelay * 1000);
+  // With the camera on, the records wait for you to snap your fingers.
+  waitingForSnap = C.dropOnSnap !== false && !!cam.srcObject && handsOk;
+  if (!waitingForSnap) dropAll(C.dropDelay * 1000);
   syncControls();
 }
 
@@ -418,6 +420,16 @@ function dragCtl() {
 const pointer = { x: -1, y: -1, down: false, vx: 0, active: false };
 let hand = null;
 let handSeenAt = -1e9;
+let handsOk = true;
+let waitingForSnap = false;
+
+// The snap that starts it all: records fall, with a ring where your fingers met.
+function snapDrop(x, y) {
+  if (!waitingForSnap) return;
+  waitingForSnap = false;
+  if (x != null) bursts.push({ x, y, t: performance.now() });
+  dropAll(120);
+}
 const mouse = { x: -1, y: -1, down: false };
 const bursts = [];
 
@@ -759,14 +771,22 @@ $("#start").addEventListener("click", async () => {
     startHands(cam, (h) => {
       hand = h;
       if (h) handSeenAt = performance.now();
+      if (h?.snap && waitingForSnap) {
+        const a = mapPoint(h.points[4]), b = mapPoint(h.points[12]);
+        snapDrop((a.x + b.x) / 2, (a.y + b.y) / 2);
+      }
     }).catch(() => {
+      handsOk = false;
+      snapDrop();
       $("#notice").textContent = "Hand tracking didn't load. Check your internet connection and reload.";
     });
   }
 });
 
 addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
-addEventListener("pointerdown", (e) => { if (e.target.closest(".start")) return; mouse.x = e.clientX; mouse.y = e.clientY; mouse.down = true; mouse.pressed = true; mouse.px = e.clientX; mouse.py = e.clientY; });
+addEventListener("pointerdown", (e) => { if (e.target.closest(".start")) return;
+  if (waitingForSnap) { snapDrop(e.clientX, e.clientY); return; } // a click works as a snap
+  mouse.x = e.clientX; mouse.y = e.clientY; mouse.down = true; mouse.pressed = true; mouse.px = e.clientX; mouse.py = e.clientY; });
 addEventListener("pointerup", () => (mouse.down = false));
 
 addEventListener("keydown", (e) => {
@@ -793,6 +813,7 @@ addEventListener("keydown", (e) => {
     }
   }
   else if (k === "r") reset();
+  else if (k === "d") snapDrop(W / 2, H / 2);
   else if (k === "n") dropFinal();
   else if (k === "c") $("#controls").classList.toggle("hidden");
   else if (k === "s") sounds = !sounds;

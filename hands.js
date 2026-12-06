@@ -9,6 +9,8 @@ const MODEL =
 // How close the fingertips must be (share of hand size) and for how many frames.
 const PINCH_CLOSE = 0.2;
 const PINCH_HOLD = 5;
+// How close the middle fingertip and thumb must come for a snap.
+const SNAP_CLOSE = 0.25;
 
 const alpha = (cutoff, dt) => 1 / (1 + 1 / (2 * Math.PI * cutoff * dt));
 function oneEuro(minCutoff = 0.9, beta = 6, dCutoff = 1) {
@@ -44,6 +46,8 @@ export async function startHands(video, onFrame) {
   let openFrames = 0;
   let closedFrames = 0;
   let armed = true; // fingers must open again before the next pinch counts
+  let snapFrames = 0;
+  let snapArmed = true;
   let filters = null;
   let lastTime = -1;
   let lastStamp = 0;
@@ -88,7 +92,22 @@ export async function startHands(video, onFrame) {
     }
     const charge = pinched ? 1 : closedFrames / PINCH_HOLD;
 
-    onFrame({ points: smooth, pinched, charge, openness: Math.min(1, ratio / 0.62) });
+    // Snap = middle fingertip meets the thumb while the index finger stays away
+    // (so a pinch never counts). Uses the unsmoothed points: a snap is too quick
+    // to wait for the smoothing. It fires once, then the fingers must part again.
+    const rawSize = Math.max(0.01, dist(raw[0], raw[9]));
+    const middle = dist(raw[4], raw[12]) / rawSize;
+    const index = dist(raw[4], raw[8]) / rawSize;
+    let snap = false;
+    if (middle > 0.45) snapArmed = true;
+    snapFrames = snapArmed && middle < SNAP_CLOSE && index > 0.3 ? snapFrames + 1 : 0;
+    if (snapFrames >= 2) {
+      snap = true;
+      snapArmed = false;
+      snapFrames = 0;
+    }
+
+    onFrame({ points: smooth, pinched, charge, snap, openness: Math.min(1, ratio / 0.62) });
   })();
 }
 

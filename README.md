@@ -18,8 +18,8 @@ click **Start camera** and allow the camera.
 Live version: https://hidionne.github.io/record-shelf/ (updates a minute or so after each push to `main`).
 
 ## Using your hand
+- Snap your fingers (middle finger meets thumb) to make the records fall onto the shelf. A click or the D key does the same
 - Point (index finger) at the shelf: the record under your finger flips up
-- Flick sideways fast over the shelf to scroll; hold near either end to scroll slowly. The shelf loops, so it never runs out
 - Touch thumb and index fingertips together and hold for a beat to pick a record up (the ring round your finger fills; it's a grab when it's full). Lift it above the shelf, then spread your fingers wide to drop it on the player: the song starts straight away, at its chorus
 - The sleeve moves to the left, the vinyl slides out and spins, and the tonearm swings over and drops the needle
 - Pinch the sleeve or the vinyl to take the record off
@@ -32,7 +32,7 @@ Pitch (pinch and move up or down, ±8%), Volume (pinch and move up or down).
 The mouse works the same way (click and drag) if your hand isn't in view.
 
 ## Keys
-R drop the records again (start recording first, then press R) · N drop the last record now ·
+R clear the shelf (start recording, then snap to drop them) · D drop the records · N drop the last record now ·
 ← → then Enter play without your hand · C hide the controls · S landing and needle sounds · T song name ·
 K hand dots · F full screen · H help
 
