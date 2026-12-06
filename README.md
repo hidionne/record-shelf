@@ -15,6 +15,8 @@ python3 tools/serve.py
 Open http://localhost:8765 in Chrome or Safari (not the browser inside the Claude app, which blocks cameras),
 click **Start camera** and allow the camera.
 
+Live version: https://hidionne.github.io/record-shelf/ (updates a minute or so after each push to `main`).
+
 ## Using your hand
 - Point (index finger) at the shelf: the record under your finger flips up
 - Flick sideways fast over the shelf to scroll; hold near either end to scroll slowly. The shelf loops, so it never runs out
