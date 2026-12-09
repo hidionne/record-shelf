@@ -522,8 +522,8 @@ function grab() {
   // Only a record that has turned all the way to face you can be picked up.
   // Pinch while it's still turning and the grab waits a moment for it.
   if (pointer.y > liftZone - S * 0.4 && hover >= 0) {
-    if (isTurned(shelf[hover])) pickUp(hover);
-    else pendingGrab = { i: hover, rec: shelf[hover], t: performance.now() };
+    if (canPick(hover)) pickUp(hover);
+    else pendingGrab = { i: hover, rec: shelf[hover], t: performance.now(), x0: pointer.x };
   }
 }
 
@@ -539,11 +539,17 @@ function pickUp(i) {
 function checkPendingGrab(now) {
   const g = pendingGrab;
   if (!g) return;
-  if (!pointer.down || held || hover !== g.i || shelf[g.i] !== g.rec || now - g.t > 600) {
+  // If your finger settles onto the next record over while pinching, follow it;
+  // if it has moved on further (still sweeping), forget the grab.
+  if (pointer.down && !held && hover >= 0 && hover !== g.i && Math.abs(pointer.x - g.x0) < slotGap() * 1.5) {
+    g.i = hover;
+    g.rec = shelf[hover];
+  }
+  if (!pointer.down || held || hover !== g.i || shelf[g.i] !== g.rec || now - g.t > 700) {
     pendingGrab = null;
     return;
   }
-  if (isTurned(g.rec)) pickUp(g.i);
+  if (canPick(g.i)) pickUp(g.i);
 }
 
 // A shelf record counts as turned once it's most of the way round to face you.
@@ -551,6 +557,13 @@ function isTurned(r) {
   if (!r || r.state !== "shelf") return false;
   const persp = (Math.atan((r.x - W / 2) / 2600) * 180) / Math.PI;
   return r.ry - (18 - persp) < 6;
+}
+
+// Pick-up needs the record fully turned AND your finger stopped on it, so a
+// record that's only open because your finger just swept past can't be grabbed.
+let hoverSince = 0, lastHover = -1;
+function canPick(i) {
+  return i === hover && isTurned(shelf[i]) && performance.now() - hoverSince >= (C.pickDelay ?? 150);
 }
 
 function release() {
@@ -569,6 +582,7 @@ function release() {
 }
 
 const hoverWait = { i: -1, t: 0 };
+let sweepX = null;
 
 /* ---------- Every frame ---------- */
 let last = performance.now();
@@ -580,6 +594,18 @@ function frame(now) {
   dragCtl();
 
   const overShelf = pointer.active && pointer.y > liftZone && !held && !activeCtl;
+
+  // Sweeping: every record your finger passes turns to face you for a moment,
+  // even on a fast swipe that skips past several records in one frame.
+  if (overShelf && sweepX !== null) {
+    const lo = Math.min(sweepX, pointer.x) - slotGap() * 0.5;
+    const hi = Math.max(sweepX, pointer.x) + slotGap() * 0.5;
+    shelf.forEach((r, i) => {
+      const bx = baseX(i);
+      if (r.state === "shelf" && bx >= lo && bx <= hi) r.touchT = now;
+    });
+  }
+  sweepX = overShelf ? pointer.x : null;
 
   // Which record is being pointed at.
   if (overShelf) {
@@ -607,6 +633,7 @@ function frame(now) {
   } else if (!held) {
     hover = keyHover >= 0 && keyHover < shelf.length ? keyHover : -1;
   }
+  if (hover !== lastHover) { lastHover = hover; hoverSince = now; }
   if (hover >= 0) player(shelf[hover]); // load the song you're pointing at
   checkPendingGrab(now);
 
@@ -621,7 +648,10 @@ function frame(now) {
     const ty = restY - S / 2;
     // Cancel perspective so the lean looks the same along the whole shelf.
     const persp = (Math.atan((r.x - W / 2) / 2600) * 180) / Math.PI;
-    const tAngle = (isHover ? 18 : C.shelfAngle) - persp;
+    // Turned by the sweep: open for a moment after your finger passes.
+    const swept = now - (r.touchT || 0) < (C.sweepHold ?? 220);
+    const facing = isHover || swept;
+    const tAngle = (facing ? 18 : C.shelfAngle) - persp;
 
     if (r.state === "drop") {
       const d = r.drop;
@@ -642,11 +672,11 @@ function frame(now) {
       }
     } else if (r.state === "shelf") {
       r.el.classList.add("shown");
-      r.lift += ((isHover ? S * 0.16 : 0) - r.lift) * 0.2;
+      r.lift += ((isHover ? S * 0.16 : swept ? S * 0.06 : 0) - r.lift) * 0.25;
       r.bounce *= 0.78;
       r.x += (tx - r.x) * 0.2;
       r.y += (ty - r.lift - r.bounce - r.y) * 0.2;
-      r.ry += (tAngle - r.ry) * 0.16;
+      r.ry += (tAngle - r.ry) * (facing ? 0.32 : 0.18); // turns quickly, settles back gently
       r.rz += (0 - r.rz) * 0.2;
       r.s += (kShelf - r.s) * 0.16;
       r.z += ((isHover ? 30 : 0) - r.z) * 0.2;

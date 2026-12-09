@@ -16,6 +16,10 @@ window.SHELF_CONFIG = {
   // record that has turned all the way round can be picked up. Set this (ms)
   // to make a record wait for your finger to rest on it before turning.
   turnDelay: 0,
+  // How long (ms) a record stays turned after your finger sweeps past it.
+  sweepHold: 220,
+  // How long (ms) your finger must stay on a record before it can be picked up.
+  pickDelay: 150,
 
   // Angle the records lean on the shelf. 90 = only the spine shows, 0 = cover faces you.
   shelfAngle: 76,

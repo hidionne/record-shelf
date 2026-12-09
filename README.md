@@ -19,7 +19,7 @@ Live version: https://hidionne.github.io/record-shelf/ (updates a minute or so a
 
 ## Using your hand
 - Snap your fingers (middle finger meets thumb) to make the records fall onto the shelf. A click or the D key does the same
-- Sweep your index finger along the shelf: each record turns to face you as you pass. Only a record that has turned all the way round can be picked up, so stop on the one you want, then pinch
+- Sweep your index finger along the shelf: the records turn to face you in a wave as you pass. To pick one up, stop on it (it turns all the way round) and pinch. A pinch while you're still sweeping won't grab anything. `sweepHold` and `pickDelay` in config.js tune this
 - Touch thumb and index fingertips together and hold for a beat to pick a record up (the ring round your finger fills; it's a grab when it's full). Lift it above the shelf, then spread your fingers wide to drop it on the player: the song starts straight away, at its chorus
 - The sleeve moves to the left, the vinyl slides out and spins, and the tonearm swings over and drops the needle
 - Pinch the sleeve or the vinyl to take the record off: it stops and goes straight back to its place on the shelf
