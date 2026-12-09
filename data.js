@@ -137,15 +137,6 @@ window.SHELF_DATA = {
    "start": 11.0
   },
   {
-   "album": "I Can See The Future",
-   "artist": "Leith Ross",
-   "song": "Grieving",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/72/ff/e7/72ffe75f-f5d0-793b-1e1c-12ea484d84e9/25UMGIM84536.rgb.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0a/7d/83/0a7d83f4-1380-92a5-7b6d-63c1e025cde0/mzaf_16336889211592906770.plus.aac.p.m4a",
-   "ms": 196453,
-   "start": 16.6
-  },
-  {
    "album": "Messy",
    "artist": "Olivia Dean",
    "song": "Dive",
@@ -179,24 +170,6 @@ window.SHELF_DATA = {
    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/37/51/a0/3751a092-c2a7-e0ae-3071-3e7416d23cec/829299181432.jpg/1000x1000bb.jpg",
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/73/e1/89/73e189e0-b59f-b70c-dc15-376d77ce5ba5/mzaf_3854937707545724833.plus.aac.p.m4a",
    "ms": 135016,
-   "start": 0.0
-  },
-  {
-   "album": "Oh yeah?",
-   "artist": "Steve Lacy",
-   "song": "oh yeah?",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1c/b2/46/1cb246db-afae-a599-d377-44a7ea7267fa/196874346976.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3d/f4/e2/3df4e2b3-c8ec-5484-fdd1-5fe8a943014d/mzaf_5036834163941053775.plus.aac.p.m4a",
-   "ms": 170585,
-   "start": 3.0
-  },
-  {
-   "album": "Gemini Rights",
-   "artist": "Steve Lacy",
-   "song": "Bad Habit",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7a/e5/96/7ae596ae-2acf-2070-cfdb-d06372773e0b/196589099631.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/51/c0/e5/51c0e5c4-46ee-db79-4cde-d0be1678b13d/mzaf_5673170047580014803.plus.aac.p.m4a",
-   "ms": 232115,
    "start": 0.0
   },
   {
@@ -236,15 +209,6 @@ window.SHELF_DATA = {
    "start": 0.0
   },
   {
-   "album": "Superclean, Vol. I - EP",
-   "artist": "The Marías",
-   "song": "I Don't Know You",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/6c/3e/4d/6c3e4d69-a98e-8d66-968e-66a5875d76ea/artwork.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ef/36/97/ef369746-600f-2763-0954-cf19ffa32dc2/mzaf_6224357426724104973.plus.aac.p.m4a",
-   "ms": 209404,
-   "start": 0.0
-  },
-  {
    "album": "Moon River - Single",
    "artist": "Frank Ocean",
    "song": "Moon River",
@@ -254,13 +218,13 @@ window.SHELF_DATA = {
    "start": 15.4
   },
   {
-   "album": "Red Moon In Venus",
+   "album": "Sin Miedo (del Amor y Otros Demonios) ∞",
    "artist": "Kali Uchis",
-   "song": "I Wish you Roses",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bd/2f/35/bd2f35dd-5354-a562-58b6-8e2ff90b6d7f/23UMGIM03412.rgb.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/17/de/f6/17def639-ca7c-4762-5afc-84dd25153f5e/mzaf_10652099534010236651.plus.aac.p.m4a",
-   "ms": 219955,
-   "start": 0.0
+   "song": "telepatía",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/aa/70/5e/aa705eb6-a631-3146-c2b6-417e27a57622/21UM1IM23789.rgb.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0b/56/cb/0b56cbc2-1ba0-20be-4ac2-c9494122a529/mzaf_8775620475686465204.plus.aac.p.m4a",
+   "ms": 160191,
+   "start": 4.2
   },
   {
    "album": "Nectar",
@@ -423,6 +387,159 @@ window.SHELF_DATA = {
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d7/a8/7c/d7a87c46-c7c1-ad50-f7df-d69f9e5c7b30/mzaf_2918272753652652091.plus.aac.p.m4a",
    "ms": 138387,
    "start": 4.2
+  },
+  {
+   "album": "Mrs Magic - Single",
+   "artist": "Strawberry Guy",
+   "song": "Mrs Magic",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1e/f9/79/1ef979b7-84f0-7d6c-e0a6-be8b221cca14/SGMM.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2c/83/7a/2c837a68-8f08-6ba3-979c-541dc1e661e0/mzaf_12476253652407578762.plus.aac.p.m4a",
+   "ms": 208500,
+   "start": 0.0
+  },
+  {
+   "album": "mud on my superstars",
+   "artist": "Keni Titus",
+   "song": "if u want",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/20/17/3c/20173cd2-f421-4e9d-ca2d-da80bc70f7e7/198089923324.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/aa/bc/ed/aabcedf0-1b18-25bf-1370-ee0f193ea2f2/mzaf_5912651703393012964.plus.aac.p.m4a",
+   "ms": 230400,
+   "start": 15.7
+  },
+  {
+   "album": "Last Day of Summer",
+   "artist": "Summer Walker",
+   "song": "Deep",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/7c/1e/1a/7c1e1a21-013c-f31d-dc2c-c8118439641d/18UMGIM66021.rgb.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/27/15/f2/2715f219-0d69-6519-c588-86f56323a5c7/mzaf_11266483643044881565.plus.aac.p.m4a",
+   "ms": 92093,
+   "start": 10.6
+  },
+  {
+   "album": "This Old Dog",
+   "artist": "Mac DeMarco",
+   "song": "One More Love Song",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ff/24/6a/ff246ab2-1664-3693-2d65-bacacd833526/cover.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/90/30/d5/9030d56d-ce7a-c1a2-a285-f8e52f9d3f9e/mzaf_2308153366463705646.plus.aac.p.m4a",
+   "ms": 241067,
+   "start": 0.0
+  },
+  {
+   "album": "songs",
+   "artist": "Adrianne Lenker",
+   "song": "half return",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/70/f0/a6/70f0a6a5-cd71-9da2-174b-41927d331cdd/cover.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/54/3f/d9/543fd966-9176-e522-e2fe-f984125e09bd/mzaf_8515741944352554111.plus.aac.p.m4a",
+   "ms": 128700,
+   "start": 0.9
+  },
+  {
+   "album": "French Exit",
+   "artist": "TV Girl",
+   "song": "Lovers Rock",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/3d/09/0c/3d090c87-f02b-3c3c-cedf-603cc900082f/888174780955_cover.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/42/a1/c3/42a1c316-f002-3b36-7b5f-855fc3bcce7d/mzaf_14970673755229581510.plus.aac.p.m4a",
+   "ms": 213920,
+   "start": 0.0
+  },
+  {
+   "album": "Bouquet - EP",
+   "artist": "The Chainsmokers",
+   "song": "Roses (feat. ROZES)",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/5e/5c/ea/5e5cead2-a482-48ef-8134-f725c2b49202/mzm.lydeceiv.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/53/55/a3/5355a39b-3de3-7f8c-a78b-108a9e5322c6/mzaf_1619770748986638926.plus.aac.p.m4a",
+   "ms": 225813,
+   "start": 0.0
+  },
+  {
+   "album": "All Mirrors",
+   "artist": "Angel Olsen",
+   "song": "Spring",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/30/80/0f/30800ffa-f303-9af5-17e7-7f21be89b91b/656605234465.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/26/e9/09/26e90959-6321-32fd-612f-263005d229bb/mzaf_1236653747658350247.plus.aac.p.m4a",
+   "ms": 203093,
+   "start": 0.0
+  },
+  {
+   "album": "Days of the Bagnold Summer",
+   "artist": "Belle and Sebastian",
+   "song": "I Know Where the Summer Goes",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/34/57/c5/3457c527-e0f2-f2aa-dc76-51b295ba29c4/744861145554.png/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/80/ee/92/80ee920d-0e78-ac32-9575-ef3380ab050f/mzaf_4000696241993281886.plus.aac.p.m4a",
+   "ms": 263027,
+   "start": 0.0
+  },
+  {
+   "album": "Good Morning It's Now Tomorrow",
+   "artist": "Matt Maltese",
+   "song": "Everyone Adores You (At Least I Do)",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/35/94/07/35940722-f004-ce59-5870-af6493573837/067003127653.png/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cd/de/e8/cddee850-37f6-0597-5727-cec9cb79b9f7/mzaf_17709145657137563638.plus.aac.p.m4a",
+   "ms": 203133,
+   "start": 2.5
+  },
+  {
+   "album": "Driving Just To Drive",
+   "artist": "Matt Maltese",
+   "song": "Museum",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3a/87/36/3a8736f0-33a1-a031-4918-a103d26163df/067003136051.png/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bf/04/de/bf04de18-6cf6-142e-eb2f-62389fcf7789/mzaf_16412427725393772813.plus.aac.p.m4a",
+   "ms": 215111,
+   "start": 14.8
+  },
+  {
+   "album": "Wild Heart",
+   "artist": "Current Joys",
+   "song": "New Flesh",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/18/6c/4a/186c4a26-3ccf-65ce-2695-b15da578d0e4/617308019940.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/19/69/d6/1969d619-717a-2943-8dc6-99b28ea1e59f/mzaf_11207128687551844361.plus.aac.p.m4a",
+   "ms": 168764,
+   "start": 0.8
+  },
+  {
+   "album": "Trip",
+   "artist": "Jhené Aiko",
+   "song": "When We Love",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/33/73/9b/33739be4-4131-5ebe-a84d-f8673bbeda8f/17UM1IM29248.rgb.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2f/f9/4a/2ff94a3f-4fe6-50a7-d878-666b0a52afef/mzaf_15817348666949252602.plus.aac.p.m4a",
+   "ms": 262630,
+   "start": 0.0
+  },
+  {
+   "album": "At The Beach, In Every Life",
+   "artist": "Gigi Perez",
+   "song": "At The Beach, In Every Life",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/54/11/b5/5411b5e4-30e7-8853-a7d7-75b3700b810c/25UMGIM53543.rgb.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/40/1a/79/401a7954-13a5-0bf8-df21-74b01aa73bd2/mzaf_9234549697988938417.plus.aac.p.m4a",
+   "ms": 237810,
+   "start": 13.1
+  },
+  {
+   "album": "Masterpiece",
+   "artist": "Big Thief",
+   "song": "Paul",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/85/8d/4b/858d4ba6-b2bb-8d0d-da66-6b267891c954/191400064478.png/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4c/15/a3/4c15a3ee-fa0a-204e-3017-ce21d566bc4c/mzaf_12537791076788661744.plus.aac.p.m4a",
+   "ms": 183895,
+   "start": 7.1
+  },
+  {
+   "album": "Addison",
+   "artist": "Addison Rae",
+   "song": "Diet Pepsi",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cf/4a/e3/cf4ae3c9-3420-6021-f059-cc6c87cf11b2/196872958249.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/18/b3/32/18b332f6-9902-e0fa-a4ce-ee38e6d0e710/mzaf_18436577588566203809.plus.aac.p.m4a",
+   "ms": 169698,
+   "start": 0.0
+  },
+  {
+   "album": "Melophobia",
+   "artist": "Cage the Elephant",
+   "song": "Cigarette Daydreams",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/02/d2/e2/02d2e290-82c9-bcf4-73fa-4cd06f65f4b9/886444143073.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/06/02/88/060288d9-8d59-f2de-b03e-dd3ec84ae23a/mzaf_16545072701979127359.plus.aac.p.m4a",
+   "ms": 208760,
+   "start": 0.0
   }
  ],
  "final": {

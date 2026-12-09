@@ -1,7 +1,7 @@
 # The records on the shelf. One per line:  Album — Artist — Song that plays
 # Leave the song blank to use the album's first track. Add a fourth field to choose
 # where the song starts, in seconds into Apple's 30-second preview.
-# A few artists (Lizzy McAlpine, The Marías, The Beatles) get more than two.
+# A few artists (Lizzy McAlpine, The Marías, The Beatles) get more than two; Steve Lacy stays off.
 # The shelf is shuffled every time so the same artist never sits close together.
 FINAL: The Art of Loving — Olivia Dean — I've Seen It
 Pure Heroine — Lorde — Ribs
@@ -19,20 +19,16 @@ Older — Lizzy McAlpine — Older
 Beatopia — beabadoobee — Ripples
 Fake It Flowers — beabadoobee — Care
 To Learn — Leith Ross — We'll Never Have Sex
-I Can See The Future — Leith Ross —
 Messy — Olivia Dean — Dive
 The Secret of Us — Gracie Abrams — That's So True
 Charm — Clairo — Second Nature
 diary 001 — Clairo — Hello?
-Oh yeah? — Steve Lacy —
-Gemini Rights — Steve Lacy — Bad Habit
 Certified Lover Boy — Drake — Champagne Poetry
 Kansas Anymore — Role Model — Sally, When the Wine Runs Out
 Submarine — The Marías — No One Noticed
 CINEMA — The Marías — Hush
-Superclean, Vol. I — The Marías —
 Moon River — Frank Ocean — Moon River
-Red Moon in Venus — Kali Uchis — I Wish you Roses
+Sin Miedo (del Amor y Otros Demonios) — Kali Uchis — telepatía
 Nectar — Joji — Sanctuary
 Atlanta Millionaires Club — Faye Webster — Kingston
 COLOR OUTSIDE THE LINES — CORTIS — JoyRide
@@ -51,3 +47,20 @@ Sixpence None the Richer — Sixpence None the Richer — Kiss Me
 Abbey Road — The Beatles — Here Comes The Sun
 Rubber Soul — The Beatles — In My Life
 The Beatles (The White Album) — The Beatles — Blackbird
+Mrs Magic — Strawberry Guy — Mrs Magic
+mud on my superstars — Keni Titus — if u want
+Last Day of Summer — Summer Walker — Deep
+This Old Dog — Mac DeMarco — One More Love Song
+songs — Adrianne Lenker — half return
+French Exit — TV Girl — Lovers Rock
+Bouquet — The Chainsmokers — Roses
+All Mirrors — Angel Olsen — Spring
+Days of the Bagnold Summer — Belle and Sebastian — I Know Where the Summer Goes
+Good Morning It's Now Tomorrow — Matt Maltese — Everyone Adores You (At Least I Do)
+Driving Just To Drive — Matt Maltese — Museum
+Wild Heart — Current Joys — New Flesh
+Trip — Jhené Aiko — When We Love
+At The Beach, In Every Life — Gigi Perez — At The Beach, In Every Life
+Masterpiece — Big Thief — Paul
+Addison — Addison Rae — Diet Pepsi
+Melophobia — Cage the Elephant — Cigarette Daydreams
