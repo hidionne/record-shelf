@@ -12,9 +12,10 @@ window.SHELF_CONFIG = {
   // Seconds to wait before the records fall when they don't wait for a snap.
   dropDelay: 1.2,
 
-  // How long (ms) your finger rests on a record before it turns to face you.
-  // Only a turned record can be picked up. Higher = calmer when sweeping across.
-  turnDelay: 200,
+  // Records turn to face you as your finger sweeps across the shelf. Only a
+  // record that has turned all the way round can be picked up. Set this (ms)
+  // to make a record wait for your finger to rest on it before turning.
+  turnDelay: 0,
 
   // Angle the records lean on the shelf. 90 = only the spine shows, 0 = cover faces you.
   shelfAngle: 76,

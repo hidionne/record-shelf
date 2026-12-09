@@ -136,10 +136,12 @@ function dropAll(delay) {
       r.el.classList.add("shown");
     }
   });
+  // Stagger the fall so the whole shelf has landed about two seconds after the snap.
+  const step = Math.min(80, 1400 / Math.max(1, visible.length));
   visible.sort(() => Math.random() - 0.5).forEach((r, n) => {
     r.state = "drop";
     r.drop = {
-      t0: now + delay + n * 80 + rand(0, 60),
+      t0: now + delay + n * step + rand(0, 40),
       dur: rand(800, 1050),
       sx: rand(0.05, 0.95) * W,
       sy: -P * rand(0.5, 1) - rand(0, H * 0.3),
@@ -510,31 +512,49 @@ function grab() {
     const onSleeve = Math.abs(pointer.x - r.x) < spot.size / 2 && Math.abs(pointer.y - r.y) < spot.size / 2;
     const onDisc = Math.hypot(pointer.x - cx, pointer.y - cy) < D / 2;
     if (onSleeve || onDisc) {
-      held = r;
-      r.state = "held";
+      // Taking it off sends it straight back to its place on the shelf.
       stopPlay();
+      putBack(r);
+      bursts.push({ x: pointer.x, y: pointer.y, t: performance.now() });
       return;
     }
   }
-  // Only a record that has turned to face you can be picked up.
-  if (pointer.y > liftZone - S * 0.4) {
-    if (hover < 0 || !isTurned(shelf[hover])) return;
-    held = shelf.splice(hover, 1)[0];
-    held.home = hover;
-    held.state = "held";
-    player(held); // start loading its song now
-    hover = -1;
+  // Only a record that has turned all the way to face you can be picked up.
+  // Pinch while it's still turning and the grab waits a moment for it.
+  if (pointer.y > liftZone - S * 0.4 && hover >= 0) {
+    if (isTurned(shelf[hover])) pickUp(hover);
+    else pendingGrab = { i: hover, rec: shelf[hover], t: performance.now() };
   }
+}
+
+let pendingGrab = null;
+function pickUp(i) {
+  pendingGrab = null;
+  held = shelf.splice(i, 1)[0];
+  held.home = i;
+  held.state = "held";
+  player(held); // start loading its song now
+  hover = -1;
+}
+function checkPendingGrab(now) {
+  const g = pendingGrab;
+  if (!g) return;
+  if (!pointer.down || held || hover !== g.i || shelf[g.i] !== g.rec || now - g.t > 600) {
+    pendingGrab = null;
+    return;
+  }
+  if (isTurned(g.rec)) pickUp(g.i);
 }
 
 // A shelf record counts as turned once it's most of the way round to face you.
 function isTurned(r) {
   if (!r || r.state !== "shelf") return false;
   const persp = (Math.atan((r.x - W / 2) / 2600) * 180) / Math.PI;
-  return r.ry - (18 - persp) < 14;
+  return r.ry - (18 - persp) < 6;
 }
 
 function release() {
+  pendingGrab = null;
   if (activeCtl) {
     activeCtl.el.classList.remove("pressed");
     activeCtl = null;
@@ -576,11 +596,11 @@ function frame(now) {
       if (bestD < curD - Math.max(slotGap() * 0.6, 8)) want = best;
     }
     if (bestD > S) want = -1;
-    // A record only turns once your finger rests on it for a moment, so
-    // sweeping across the shelf doesn't flip every record you pass.
+    // Records turn as your finger sweeps across them (turnDelay in config.js
+    // can make them wait for your finger to rest).
     if (want !== hover) {
       if (want !== hoverWait.i) { hoverWait.i = want; hoverWait.t = now; }
-      if (now - hoverWait.t >= (want < 0 ? 250 : C.turnDelay ?? 200)) hover = want;
+      if (now - hoverWait.t >= (want < 0 ? 150 : C.turnDelay ?? 0)) hover = want;
     } else {
       hoverWait.i = hover;
     }
@@ -588,6 +608,7 @@ function frame(now) {
     hover = keyHover >= 0 && keyHover < shelf.length ? keyHover : -1;
   }
   if (hover >= 0) player(shelf[hover]); // load the song you're pointing at
+  checkPendingGrab(now);
 
   // Shelf records.
   const hx = hover >= 0 ? baseX(hover) : null;
