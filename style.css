@@ -184,7 +184,7 @@ body.hand { cursor: none; }
 .speed.on b { background: #ffb43c; box-shadow: 0 0 .9vh #ffb43c; }
 
 .controls .pressed { transform: translateY(.3vh); box-shadow: 0 .15vh 0 #555, 0 .3vh .6vh rgb(0 0 0 / .4) !important; }
-.controls .hot { filter: brightness(1.12); }
+.controls .hot { filter: brightness(1.2) drop-shadow(0 0 .9vh rgb(255 255 255 / .55)); }
 
 .lever {
   width: 5.5vh; height: 9vh; position: relative;

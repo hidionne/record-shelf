@@ -406,15 +406,32 @@ let activeCtl = null;
 function dragCtl() {
   if (!activeCtl) return;
   if (activeCtl.name === "pitch") {
+    // Moves with your hand from wherever you grabbed it, so it never jumps.
     const r = ctl.pitch.getBoundingClientRect();
-    let v = ((0.5 - (pointer.y - r.top) / r.height) * 2 * 8) / 0.9;
+    let v = activeCtl.p0 + ((activeCtl.y0 - pointer.y) / (r.height * 0.9)) * 16;
     v = clamp(v, -8, 8);
     deck.pitch = Math.abs(v) < 0.35 ? 0 : Math.round(v * 10) / 10;
   } else if (activeCtl.name === "volume") {
-    deck.volume = clamp(activeCtl.v0 + (activeCtl.y0 - pointer.y) / (H * 0.22), 0, 1);
+    deck.volume = clamp(activeCtl.v0 + (activeCtl.y0 - pointer.y) / (H * 0.18), 0, 1);
   }
   syncControls();
 }
+
+// The control under a point, with a generous margin so a fingertip doesn't
+// have to land exactly on a small button.
+function ctlAt(x, y) {
+  if ($("#controls").classList.contains("hidden")) return null;
+  const pad = H * 0.03;
+  let best = null, bestD = Infinity;
+  for (const el of Object.values(ctl)) {
+    const r = el.getBoundingClientRect();
+    if (x < r.left - pad || x > r.right + pad || y < r.top - pad || y > r.bottom + pad) continue;
+    const d = Math.hypot(x - (r.left + r.right) / 2, y - (r.top + r.bottom) / 2);
+    if (d < bestD) { best = el; bestD = d; }
+  }
+  return best;
+}
+let hotCtl = null; // the control your finger is on, kept steady while the pinch closes
 
 /* ---------- Pointer: your hand, or the mouse as a backup ---------- */
 const pointer = { x: -1, y: -1, down: false, vx: 0, active: false };
@@ -466,18 +483,23 @@ function updatePointer(now, dt) {
   if (pointer.down && !was) grab();
   if (!pointer.down && was) release();
 
-  // Light up whatever control your hand is over.
-  const over = active ? document.elementFromPoint(x, y)?.closest("[data-ctl]") : null;
-  for (const el of Object.values(ctl)) el.classList.toggle("hot", el === over && usingHand);
+  // Light up whatever control your hand is over. While the pinch is closing
+  // (or held) the target stays put, so the fingers coming together can't slide off it.
+  const closing = usingHand && hand && (hand.charge ?? 0) > 0;
+  if (!pointer.down && !closing) {
+    const fx = usingHand && hand ? mapPoint(hand.points[8]) : { x, y };
+    hotCtl = active ? ctlAt(fx.x, fx.y) : null;
+  }
+  for (const el of Object.values(ctl)) el.classList.toggle("hot", el === hotCtl && usingHand);
 }
 
 function grab() {
   if (held) return;
-  const el = document.elementFromPoint(pointer.x, pointer.y)?.closest("[data-ctl]");
-  if (el && !$("#controls").classList.contains("hidden")) {
+  const el = hotCtl || ctlAt(pointer.x, pointer.y);
+  if (el) {
     const name = el.dataset.ctl;
     el.classList.add("pressed");
-    activeCtl = { name, el, y0: pointer.y, v0: deck.volume };
+    activeCtl = { name, el, y0: pointer.y, v0: deck.volume, p0: deck.pitch };
     if (name !== "pitch" && name !== "volume") press(name);
     dragCtl();
     return;
@@ -494,21 +516,22 @@ function grab() {
       return;
     }
   }
+  // Only a record that has turned to face you can be picked up.
   if (pointer.y > liftZone - S * 0.4) {
-    if (hover < 0) {
-      let bestD = S * 0.6;
-      shelf.forEach((r, i) => {
-        const d = Math.abs(r.x - pointer.x);
-        if (r.state === "shelf" && d < bestD) { hover = i; bestD = d; }
-      });
-    }
-    if (hover < 0) return;
+    if (hover < 0 || !isTurned(shelf[hover])) return;
     held = shelf.splice(hover, 1)[0];
     held.home = hover;
     held.state = "held";
     player(held); // start loading its song now
     hover = -1;
   }
+}
+
+// A shelf record counts as turned once it's most of the way round to face you.
+function isTurned(r) {
+  if (!r || r.state !== "shelf") return false;
+  const persp = (Math.atan((r.x - W / 2) / 2600) * 180) / Math.PI;
+  return r.ry - (18 - persp) < 14;
 }
 
 function release() {
@@ -524,6 +547,8 @@ function release() {
   if (pointer.y < liftZone) place(r);
   else putBack(r);
 }
+
+const hoverWait = { i: -1, t: 0 };
 
 /* ---------- Every frame ---------- */
 let last = performance.now();
@@ -544,12 +569,21 @@ function frame(now) {
       const d = Math.abs(r.x - pointer.x);
       if (d < bestD) { best = i; bestD = d; }
     });
+    let want = hover;
     if (best !== hover) {
       const cur = shelf[hover];
       const curD = cur ? Math.abs(cur.x - pointer.x) : Infinity;
-      if (bestD < curD - Math.max(slotGap() * 0.6, 8)) hover = best;
+      if (bestD < curD - Math.max(slotGap() * 0.6, 8)) want = best;
     }
-    if (bestD > S) hover = -1;
+    if (bestD > S) want = -1;
+    // A record only turns once your finger rests on it for a moment, so
+    // sweeping across the shelf doesn't flip every record you pass.
+    if (want !== hover) {
+      if (want !== hoverWait.i) { hoverWait.i = want; hoverWait.t = now; }
+      if (now - hoverWait.t >= (want < 0 ? 250 : C.turnDelay ?? 200)) hover = want;
+    } else {
+      hoverWait.i = hover;
+    }
   } else if (!held) {
     hover = keyHover >= 0 && keyHover < shelf.length ? keyHover : -1;
   }

@@ -1,55 +1,53 @@
 # The records on the shelf. One per line:  Album — Artist — Song that plays
-# Leave the song blank to use the album's first track. A few artists (beabadoobee, The Marías, Leith Ross, Lizzy McAlpine, The Beatles) get more than two.
+# Leave the song blank to use the album's first track. Add a fourth field to choose
+# where the song starts, in seconds into Apple's 30-second preview.
+# A few artists (Lizzy McAlpine, The Marías, The Beatles) get more than two.
 # The shelf is shuffled every time so the same artist never sits close together.
 FINAL: The Art of Loving — Olivia Dean — I've Seen It
 Pure Heroine — Lorde — Ribs
-Melodrama — Lorde — Supercut
 Volume One — She & Him — I Thought I Saw Your Face Today
 Synchronicity — The Police — Every Breath You Take
-Punisher — Phoebe Bridgers — Kyoto
-Stranger in the Alps — Phoebe Bridgers — Motion Sickness
+Punisher — Phoebe Bridgers — Chinese Satellite
+Stranger in the Alps — Phoebe Bridgers — Scott Street
 Memoir of a Sparklemuffin — Suki Waterhouse — Model, Actress, Whatever
-I Can't Let Go — Suki Waterhouse — Good Looking
-The 1975 — The 1975 — Robbers
+Good Looking — Suki Waterhouse — Good Looking
 I like it when you sleep, for you are so beautiful yet so unaware of it — The 1975 — Somebody Else
+Being Funny in a Foreign Language — The 1975 — About You
 Angel — Lizzy McAlpine — Over country
 five seconds flat — Lizzy McAlpine — ceilings
+Older — Lizzy McAlpine — Older
 Beatopia — beabadoobee — Ripples
-This Is How Tomorrow Moves — beabadoobee — Ever Seen
+Fake It Flowers — beabadoobee — Care
 To Learn — Leith Ross — We'll Never Have Sex
+I Can See The Future — Leith Ross —
 Messy — Olivia Dean — Dive
 The Secret of Us — Gracie Abrams — That's So True
-Charm — Clairo — Sexy to Someone
-Carrie & Lowell — Sufjan Stevens — Fourth of July
-Rumours — Fleetwood Mac — Dreams
-Bewitched — Laufey — From The Start
+Charm — Clairo — Second Nature
+diary 001 — Clairo — Hello?
 Oh yeah? — Steve Lacy —
 Gemini Rights — Steve Lacy — Bad Habit
 Certified Lover Boy — Drake — Champagne Poetry
 Kansas Anymore — Role Model — Sally, When the Wine Runs Out
 Submarine — The Marías — No One Noticed
 CINEMA — The Marías — Hush
-Blonde — Frank Ocean — Pink + White
-SOS — SZA — Snooze
-Never Enough — Daniel Caesar — Always
-DECIDE — Djo — End of Beginning
-Jubilee — Japanese Breakfast — Be Sweet
-The Rise and Fall of a Midwest Princess — Chappell Roan — Casual
-Be the Cowboy — Mitski — Nobody
-Red Moon in Venus — Kali Uchis — I Wish you Roses
-Atlanta Millionaires Club — Faye Webster — Kingston
-Untourable Album — Men I Trust — Show Me How
-Harry's House — Harry Styles — Matilda
-folklore — Taylor Swift — august
-IGOR — Tyler, The Creator — EARFQUAKE
-Cigarettes After Sex — Cigarettes After Sex — Apocalypse
-COLOR OUTSIDE THE LINES — CORTIS — JoyRide
-Fake It Flowers — beabadoobee — Care
-Pylon — beabadoobee —
 Superclean, Vol. I — The Marías —
-I Can See The Future — Leith Ross —
-Motherwell — Leith Ross —
-Older — Lizzy McAlpine — Older
+Moon River — Frank Ocean — Moon River
+Red Moon in Venus — Kali Uchis — I Wish you Roses
+Nectar — Joji — Sanctuary
+Atlanta Millionaires Club — Faye Webster — Kingston
+COLOR OUTSIDE THE LINES — CORTIS — JoyRide
+Currents — Tame Impala — Yes I'm Changing
+light — wave to earth — light
+Wasteland, Baby! — Hozier — Would That I
+Ghost — Sky Ferreira — Everything Is Embarrassing
+The Great Divide — Noah Kahan — End of August
+Everybody Else Is Doing It, So Why Can't We? — The Cranberries — Dreams
+How To Live — Del Water Gap — How To Live
+Kids — Current Joys — Kids
+The La's — The La's — There She Goes
+Fleetwood Mac — Fleetwood Mac — Landslide
+The Script — The Script — Breakeven
+Sixpence None the Richer — Sixpence None the Richer — Kiss Me
 Abbey Road — The Beatles — Here Comes The Sun
 Rubber Soul — The Beatles — In My Life
-Revolver — The Beatles — Here, There And Everywhere
+The Beatles (The White Album) — The Beatles — Blackbird

@@ -11,15 +11,6 @@ window.SHELF_DATA = {
    "start": 0.0
   },
   {
-   "album": "Melodrama",
-   "artist": "Lorde",
-   "song": "Supercut",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/8d/0d/15/8d0d1532-493b-52ec-6a29-a239ced6931b/17UMGIM81023.rgb.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fb/10/93/fb1093b0-ebdd-41ea-7412-6195b868bc18/mzaf_16686823053102149553.plus.aac.p.m4a",
-   "ms": 277506,
-   "start": 0.0
-  },
-  {
    "album": "Volume One",
    "artist": "She & Him",
    "song": "I Thought I Saw Your Face Today",
@@ -40,20 +31,20 @@ window.SHELF_DATA = {
   {
    "album": "Punisher",
    "artist": "Phoebe Bridgers",
-   "song": "Kyoto",
+   "song": "Chinese Satellite",
    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/39/91/4f/39914f60-e9aa-4ae9-3962-44b0a5e5d570/656605150062.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/63/c9/e7/63c9e7cb-bda6-c688-4e42-3c291142c4e6/mzaf_13471645985779711381.plus.aac.p.m4a",
-   "ms": 184524,
-   "start": 0.0
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/59/96/8e/59968e93-dfdb-fd0e-a8ff-342d5d2bea42/mzaf_4441103307707346554.plus.aac.p.m4a",
+   "ms": 217070,
+   "start": 1.3
   },
   {
    "album": "Stranger in the Alps",
    "artist": "Phoebe Bridgers",
-   "song": "Motion Sickness",
+   "song": "Scott Street",
    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/20/4c/6e/204c6ef3-8e95-4cee-2256-202ca62aebed/60220.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/88/0d/3c/880d3c6d-70f6-4628-a1dc-5b07ef90421c/mzaf_7359776133976251843.plus.aac.p.m4a",
-   "ms": 229760,
-   "start": 15.2
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/45/5f/9d/455f9dc1-92bf-b1f6-92b8-7482a24aea89/mzaf_6620734597180395161.plus.aac.p.m4a",
+   "ms": 305001,
+   "start": 0.2
   },
   {
    "album": "Memoir of a Sparklemuffin",
@@ -65,21 +56,12 @@ window.SHELF_DATA = {
    "start": 0.6
   },
   {
-   "album": "I Can't Let Go",
+   "album": "Good Looking - Single",
    "artist": "Suki Waterhouse",
-   "song": "Moves",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/a7/44/da/a744da10-c0d1-cff8-014e-cf4757711ca5/098787146561.png/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5c/0f/2b/5c0f2b2b-c35b-9b8f-e6e6-da0cd2fcb969/mzaf_17003421239357130951.plus.aac.p.m4a",
-   "ms": 193032,
-   "start": 0.5
-  },
-  {
-   "album": "The 1975",
-   "artist": "The 1975",
-   "song": "Robbers",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/9a/59/e3/9a59e388-e0ca-f394-f720-4e0460330fda/192641517099_Cover.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ef/48/d0/ef48d0f6-fcf3-9f8d-c626-8fd4df4b8d9a/mzaf_17259144102758147461.plus.aac.p.m4a",
-   "ms": 254510,
+   "song": "Good Looking",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/6d/0a/50/6d0a502a-757e-dc44-3c55-1c1822916fbb/098787153767.png/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/33/c7/56/33c7560f-22b1-57b8-fd77-857e56746af6/mzaf_2657754448874097337.plus.aac.p.m4a",
+   "ms": 214800,
    "start": 0.0
   },
   {
@@ -89,6 +71,15 @@ window.SHELF_DATA = {
    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/25/f9/85/25f985f8-355b-b643-e2b1-3d28c882a732/192641519567_Cover.jpg/1000x1000bb.jpg",
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5a/ce/1f/5ace1f46-115d-8a15-5059-19a232d619df/mzaf_11420420227432455221.plus.aac.p.m4a",
    "ms": 347526,
+   "start": 0.0
+  },
+  {
+   "album": "Being Funny In A Foreign Language",
+   "artist": "The 1975",
+   "song": "About You",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1f/c7/98/1fc7988e-0a39-5724-1390-e45246250e24/198704825934_Cover.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d0/8c/64/d08c6440-e727-10ab-589c-e36d5afea47e/mzaf_15879604028025493401.plus.aac.p.m4a",
+   "ms": 326491,
    "start": 0.0
   },
   {
@@ -110,6 +101,15 @@ window.SHELF_DATA = {
    "start": 0.0
   },
   {
+   "album": "Older (and Wiser)",
+   "artist": "Lizzy McAlpine",
+   "song": "Older",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bd/3f/a6/bd3fa6e0-4e5e-f62f-55f2-537f740b9ce8/196872364651.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4b/99/e8/4b99e893-1966-ec8a-b6b7-f5417d73eca6/mzaf_2127902603256744216.plus.aac.p.m4a",
+   "ms": 201184,
+   "start": 0.0
+  },
+  {
    "album": "Beatopia",
    "artist": "beabadoobee",
    "song": "Ripples",
@@ -119,13 +119,13 @@ window.SHELF_DATA = {
    "start": 3.9
   },
   {
-   "album": "This Is How Tomorrow Moves",
+   "album": "Fake It Flowers",
    "artist": "beabadoobee",
-   "song": "Ever Seen",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/78/fa/f7/78faf7a9-97c0-5aa7-df1e-547da9703178/196922946356_Cover.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e3/09/9f/e3099fb3-fc30-171f-3e18-ef76c9655bd9/mzaf_14661793826135720537.plus.aac.p.m4a",
-   "ms": 203760,
-   "start": 5.8
+   "song": "Care",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/2a/b4/b3/2ab4b382-7f4a-7ba8-d388-45bc1d1c2c3f/192641510175_Cover.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fc/1e/e0/fc1ee02e-6be1-1269-d5f2-5a16c0945df6/mzaf_9198625688620349181.plus.aac.p.m4a",
+   "ms": 194994,
+   "start": 10.8
   },
   {
    "album": "To Learn",
@@ -135,6 +135,15 @@ window.SHELF_DATA = {
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f8/5d/b2/f85db278-a587-a2e0-7fc2-86d749bd2fd7/mzaf_15857392087213679530.plus.aac.p.m4a",
    "ms": 100716,
    "start": 11.0
+  },
+  {
+   "album": "I Can See The Future",
+   "artist": "Leith Ross",
+   "song": "Grieving",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/72/ff/e7/72ffe75f-f5d0-793b-1e1c-12ea484d84e9/25UMGIM84536.rgb.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0a/7d/83/0a7d83f4-1380-92a5-7b6d-63c1e025cde0/mzaf_16336889211592906770.plus.aac.p.m4a",
+   "ms": 196453,
+   "start": 16.6
   },
   {
    "album": "Messy",
@@ -157,38 +166,20 @@ window.SHELF_DATA = {
   {
    "album": "Charm",
    "artist": "Clairo",
-   "song": "Sexy to Someone",
+   "song": "Second Nature",
    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f7/8c/19/f78c1951-ced5-fea6-251b-50914d96fd62/00196922948305_Cover.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ea/c7/f5/eac7f557-744e-8e60-234a-d8c8bd05083d/mzaf_3249852329690523100.plus.aac.p.m4a",
-   "ms": 207796,
-   "start": 1.1
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2e/2b/d9/2e2bd98d-d4a6-2093-268a-81334e1170a1/mzaf_11746781760737448444.plus.aac.p.m4a",
+   "ms": 227410,
+   "start": 3.5
   },
   {
-   "album": "Carrie & Lowell",
-   "artist": "Sufjan Stevens",
-   "song": "Fourth of July",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/ba/61/bc/ba61bcaf-2034-f13e-6f66-fdb578d618dc/656605609966.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/98/06/1c/98061cc2-a2cb-7d0a-e68f-8356950a73ae/mzaf_3793087860127341148.plus.aac.p.m4a",
-   "ms": 279316,
-   "start": 2.7
-  },
-  {
-   "album": "Rumours",
-   "artist": "Fleetwood Mac",
-   "song": "Dreams",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4d/13/ba/4d13bac3-d3d5-7581-2c74-034219eadf2b/081227970949.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d4/37/e7/d437e72a-c41b-332c-f196-bee295a9d673/mzaf_11574904347171701919.plus.aac.p.m4a",
-   "ms": 257800,
+   "album": "diary 001 - EP",
+   "artist": "Clairo",
+   "song": "Hello?",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/37/51/a0/3751a092-c2a7-e0ae-3071-3e7416d23cec/829299181432.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/73/e1/89/73e189e0-b59f-b70c-dc15-376d77ce5ba5/mzaf_3854937707545724833.plus.aac.p.m4a",
+   "ms": 135016,
    "start": 0.0
-  },
-  {
-   "album": "Bewitched",
-   "artist": "Laufey",
-   "song": "From The Start",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/1f/de/6c/1fde6cb4-9703-c214-cdc6-8ecf7d0f0aa0/197189040030.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b1/90/96/b190963f-8e5e-9b41-9eaa-5b0c6a6e187a/mzaf_13234981298659947368.plus.aac.p.m4a",
-   "ms": 169573,
-   "start": 2.0
   },
   {
    "album": "Oh yeah?",
@@ -245,67 +236,22 @@ window.SHELF_DATA = {
    "start": 0.0
   },
   {
-   "album": "Blonde",
+   "album": "Superclean, Vol. I - EP",
+   "artist": "The Marías",
+   "song": "I Don't Know You",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/6c/3e/4d/6c3e4d69-a98e-8d66-968e-66a5875d76ea/artwork.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ef/36/97/ef369746-600f-2763-0954-cf19ffa32dc2/mzaf_6224357426724104973.plus.aac.p.m4a",
+   "ms": 209404,
+   "start": 0.0
+  },
+  {
+   "album": "Moon River - Single",
    "artist": "Frank Ocean",
-   "song": "Pink + White",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/bb/45/68/bb4568f3-68cd-619d-fbcb-4e179916545d/BlondCover-Final.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/11/dc/ba11dccd-16d2-9cd8-13f0-85b73acc0a09/mzaf_1304250511099243436.plus.aac.p.m4a",
-   "ms": 184516,
-   "start": 1.4
-  },
-  {
-   "album": "SOS",
-   "artist": "SZA",
-   "song": "Snooze",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/bd/3b/a9/bd3ba9fb-9609-144f-bcfe-ead67b5f6ab3/196589564931.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5c/a7/8e/5ca78e4e-245f-5021-858c-45a8057eb296/mzaf_4277583948632043282.plus.aac.p.m4a",
-   "ms": 201800,
-   "start": 12.3
-  },
-  {
-   "album": "NEVER ENOUGH",
-   "artist": "Daniel Caesar",
-   "song": "Always",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/24/4f/ec/244fec58-ea20-e0b0-eea6-e06c6aff948b/23UMGIM14483.rgb.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/22/23/14/2223148f-33e3-2216-83b0-fcde1a9f7d64/mzaf_12958338383522354070.plus.aac.p.m4a",
-   "ms": 225313,
-   "start": 9.8
-  },
-  {
-   "album": "DECIDE",
-   "artist": "Djo",
-   "song": "End of Beginning",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9d/58/bb/9d58bb3a-c6b5-4c3d-fbba-50872d2712f4/5056494917336.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/38/81/10/38811007-ad71-7ca0-bb8c-fd26a0290add/mzaf_5172426609768569448.plus.aac.p.m4a",
-   "ms": 159246,
-   "start": 0.0
-  },
-  {
-   "album": "Jubilee",
-   "artist": "Japanese Breakfast",
-   "song": "Be Sweet",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/93/8b/8b/938b8b5d-1022-414f-995e-a25608fc68c3/17251.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c0/64/67/c0646729-fcb6-0ad1-b996-fd3408b4f4f4/mzaf_679024772755085459.plus.aac.p.m4a",
-   "ms": 195371,
-   "start": 0.0
-  },
-  {
-   "album": "The Rise and Fall of a Midwest Princess",
-   "artist": "Chappell Roan",
-   "song": "Casual",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/fb/65/cb/fb65cb0f-4260-d740-d6f5-bb80c9c27c1b/23UMGIM84225.rgb.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6f/3f/61/6f3f6134-57f0-972b-a52f-e2929a37044b/mzaf_1869527610897509943.plus.aac.p.m4a",
-   "ms": 232796,
-   "start": 4.1
-  },
-  {
-   "album": "Be the Cowboy",
-   "artist": "Mitski",
-   "song": "Nobody",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/04/bc/5e/04bc5edd-006a-a5d9-0f63-effb5956e44b/656605145068.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/60/79/b1/6079b1b5-29fa-7ce6-7687-42d71b0e11a3/mzaf_16574999317076839094.plus.aac.p.m4a",
-   "ms": 193429,
-   "start": 9.7
+   "song": "Moon River",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/42/62/50/426250f9-7e39-f907-687c-442caa436636/dj.nhptxziz.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5e/8d/f7/5e8df7d6-b37d-4f60-5c8f-1bed12d02f57/mzaf_1175748968697392479.plus.aac.p.m4a",
+   "ms": 188324,
+   "start": 15.4
   },
   {
    "album": "Red Moon In Venus",
@@ -317,6 +263,15 @@ window.SHELF_DATA = {
    "start": 0.0
   },
   {
+   "album": "Nectar",
+   "artist": "Joji",
+   "song": "Sanctuary",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/06/fb/8e/06fb8e9a-6748-3bad-8a84-5d00b15e4857/190296849497.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/68/70/2d/68702d43-4827-441c-1e31-5f506a0d26d3/mzaf_12661837833758356869.plus.aac.p.m4a",
+   "ms": 180019,
+   "start": 10.0
+  },
+  {
    "album": "Atlanta Millionaires Club",
    "artist": "Faye Webster",
    "song": "Kingston",
@@ -324,51 +279,6 @@ window.SHELF_DATA = {
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4d/b0/1f/4db01f28-77f2-8613-32ae-0947c9838316/mzaf_1149506235924617031.plus.aac.p.m4a",
    "ms": 202160,
    "start": 6.0
-  },
-  {
-   "album": "Untourable Album",
-   "artist": "Men I Trust",
-   "song": "Organon",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/9a/9a/31/9a9a31b8-9667-188c-ff8f-d7b73f2aa9a9/artwork.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/20/79/35/2079350a-5172-36e5-a573-4fcab0dbe667/mzaf_10064755020392252063.plus.aac.p.m4a",
-   "ms": 150928,
-   "start": 0.3
-  },
-  {
-   "album": "Harry's House",
-   "artist": "Harry Styles",
-   "song": "Matilda",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/2a/19/fb/2a19fb85-2f70-9e44-f2a9-82abe679b88e/886449990061.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/03/29/7d/03297dd4-5dbe-4ec6-9480-f40846b7181c/mzaf_15378071810157311314.plus.aac.p.m4a",
-   "ms": 245964,
-   "start": 0.0
-  },
-  {
-   "album": "folklore",
-   "artist": "Taylor Swift",
-   "song": "august",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/ca/f3/67/caf367a5-2cf6-6b2e-a891-97dc57b19f08/20UMGIM64216.rgb.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/84/11/45/8411450a-a46c-8f91-faa4-61ccb764b9f1/mzaf_16393391038663564436.plus.aac.p.m4a",
-   "ms": 261923,
-   "start": 0.0
-  },
-  {
-   "album": "IGOR",
-   "artist": "Tyler, The Creator",
-   "song": "EARFQUAKE",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/0c/06/05/0c060581-6242-6a2a-a677-20170f2cf8da/886447710180.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bd/b5/47/bdb547fb-d482-35d0-bb55-478a48bbb5d5/mzaf_17120481313607472448.plus.aac.p.m4a",
-   "ms": 190073,
-   "start": 0.1
-  },
-  {
-   "album": "Cigarettes After Sex",
-   "artist": "Cigarettes After Sex",
-   "song": "Apocalypse",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ad/4d/cb/ad4dcb38-9bfa-88cd-dea9-85d8eca1b067/8478.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/99/0a/48/990a489a-5177-d819-184e-1a73c394fc42/mzaf_16006172151606818356.plus.aac.p.m4a",
-   "ms": 290147,
-   "start": 8.1
   },
   {
    "album": "COLOR OUTSIDE THE LINES - EP",
@@ -380,57 +290,111 @@ window.SHELF_DATA = {
    "start": 2.0
   },
   {
-   "album": "Fake It Flowers",
-   "artist": "beabadoobee",
-   "song": "Care",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/2a/b4/b3/2ab4b382-7f4a-7ba8-d388-45bc1d1c2c3f/192641510175_Cover.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fc/1e/e0/fc1ee02e-6be1-1269-d5f2-5a16c0945df6/mzaf_9198625688620349181.plus.aac.p.m4a",
-   "ms": 194994,
-   "start": 10.8
-  },
-  {
-   "album": "Pylon",
-   "artist": "beabadoobee",
-   "song": "Pylon",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/68/24/84/6824844d-3f59-2816-e083-f5d49c994ff1/198704876615_Cover.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2b/1c/ca/2b1ccabf-d692-8d6c-ce84-4c8f59f3a8c6/mzaf_15676365625877049131.plus.aac.p.m4a",
-   "ms": 215256,
-   "start": 0.8
-  },
-  {
-   "album": "Superclean, Vol. I - EP",
-   "artist": "The Marías",
-   "song": "I Don't Know You",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/6c/3e/4d/6c3e4d69-a98e-8d66-968e-66a5875d76ea/artwork.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ef/36/97/ef369746-600f-2763-0954-cf19ffa32dc2/mzaf_6224357426724104973.plus.aac.p.m4a",
-   "ms": 209404,
+   "album": "Currents",
+   "artist": "Tame Impala",
+   "song": "Yes I'm Changing",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a8/2e/b4/a82eb490-f30a-a321-461a-0383c88fec95/15UMGIM23316.rgb.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6c/2d/85/6c2d8590-7cc3-b805-ef00-590c45c44cbd/mzaf_9551388339365687998.plus.aac.p.m4a",
+   "ms": 270653,
    "start": 0.0
   },
   {
-   "album": "I Can See The Future",
-   "artist": "Leith Ross",
-   "song": "Grieving",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/72/ff/e7/72ffe75f-f5d0-793b-1e1c-12ea484d84e9/25UMGIM84536.rgb.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0a/7d/83/0a7d83f4-1380-92a5-7b6d-63c1e025cde0/mzaf_16336889211592906770.plus.aac.p.m4a",
-   "ms": 196453,
-   "start": 16.6
+   "album": "light - Single",
+   "artist": "wave to earth",
+   "song": "light",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/27/20/be/2720beb9-f717-f3dc-20eb-e50f9108b7e0/191953054797.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8f/9c/02/8f9c0265-d461-c3de-fcba-28a48bf05e6b/mzaf_2165351518264284759.plus.aac.p.m4a",
+   "ms": 225950,
+   "start": 13.9
   },
   {
-   "album": "Motherwell",
-   "artist": "Leith Ross",
-   "song": "Everyone I've Never Met",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/08/ca/1b/08ca1b92-e364-0b08-f5bd-d2dfe54c798b/53556.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a2/5d/1d/a25d1d00-9815-1e59-76cd-1e71058994c3/mzaf_2007901107338139255.plus.aac.p.m4a",
-   "ms": 191353,
+   "album": "Wasteland, Baby!",
+   "artist": "Hozier",
+   "song": "Would That I",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/fc/73/03/fc73032d-d67d-ade3-8b9a-6f403fd9491b/886447495391.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/46/9b/b0/469bb06b-4e6f-f464-0e28-076534217124/mzaf_6617350283827688286.plus.aac.p.m4a",
+   "ms": 268293,
+   "start": 9.2
+  },
+  {
+   "album": "Ghost - EP",
+   "artist": "Sky Ferreira",
+   "song": "Everything Is Embarrassing",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a9/9d/e7/a99de709-bea8-b508-af8d-4dbda83e30ca/13UABIM48967.rgb.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/af/56/67/af56677e-af4c-6c25-6073-4096ed62c3d1/mzaf_6918822974540301335.plus.aac.p.m4a",
+   "ms": 249040,
    "start": 0.0
   },
   {
-   "album": "Older (and Wiser)",
-   "artist": "Lizzy McAlpine",
-   "song": "Older",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bd/3f/a6/bd3fa6e0-4e5e-f62f-55f2-537f740b9ce8/196872364651.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4b/99/e8/4b99e893-1966-ec8a-b6b7-f5417d73eca6/mzaf_2127902603256744216.plus.aac.p.m4a",
-   "ms": 201184,
+   "album": "The Great Divide",
+   "artist": "Noah Kahan",
+   "song": "End of August",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e0/53/5b/e0535bb5-a269-8cc4-e12f-589e26809569/26UMGIM02802.rgb.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b7/a4/ca/b7a4caa5-b6d3-8943-0ff7-63e3faded8c8/mzaf_3923063516595127744.plus.aac.p.m4a",
+   "ms": 317233,
+   "start": 0.0
+  },
+  {
+   "album": "Everybody Else Is Doing It, So Why Can't We? (Remastered 2026)",
+   "artist": "The Cranberries",
+   "song": "Dreams (Remastered 2026)",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5c/cb/18/5ccb18f7-ab44-3478-cf33-7953837907d2/18UMGIM43740.rgb.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e4/ae/02/e4ae022e-cd48-d066-232b-26be0a18e2cd/mzaf_15027192820956206869.plus.aac.p.m4a",
+   "ms": 273707,
+   "start": 0.0
+  },
+  {
+   "album": "How To Live - Single",
+   "artist": "Del Water Gap",
+   "song": "How To Live",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b9/96/94/b996949a-fb93-d71d-2f8c-b7ffcc5e9911/810090097312.png/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d8/17/cc/d817cc66-526a-0035-1243-284c296d4093/mzaf_7848123116414016772.plus.aac.p.m4a",
+   "ms": 240043,
+   "start": 16.9
+  },
+  {
+   "album": "Kids - Single",
+   "artist": "Current Joys",
+   "song": "Kids",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a0/c9/38/a0c9384f-bf3f-f76a-ae26-ee1b3084fcfc/472381.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b6/48/53/b648536a-c902-c0b2-0eb3-5b41f55f92bb/mzaf_6672621257235377627.plus.aac.p.m4a",
+   "ms": 269143,
+   "start": 0.0
+  },
+  {
+   "album": "The La's",
+   "artist": "The La's",
+   "song": "There She Goes",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/0a/a2/cd/0aa2cd4a-ab2b-1107-18bf-8e0ecb1f1379/00042282820228.rgb.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/41/37/ba413761-169b-806b-8a34-e93a2244b9e1/mzaf_1221161142779655241.plus.aac.p.m4a",
+   "ms": 162160,
+   "start": 0.0
+  },
+  {
+   "album": "Fleetwood Mac",
+   "artist": "Fleetwood Mac",
+   "song": "Landslide",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/82/86/ac/8286ac14-c0b5-4d8b-b156-a0865d8de8b6/mzi.eqdbmvbs.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/09/1a/a2/091aa220-37a3-0091-9a1b-8ef94bf60af6/mzaf_13458253563248382187.plus.aac.p.m4a",
+   "ms": 199493,
+   "start": 3.4
+  },
+  {
+   "album": "The Script",
+   "artist": "The Script",
+   "song": "Breakeven",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/17/06/81/1706814a-d412-9c54-008f-36475e4785b5/mzm.zwddzkpt.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/80/fa/0d/80fa0d12-b36f-3e4d-876e-f31b635d9033/mzaf_5472109109063142798.plus.aac.p.m4a",
+   "ms": 261427,
+   "start": 10.7
+  },
+  {
+   "album": "Sixpence None the Richer",
+   "artist": "Sixpence None the Richer",
+   "song": "Kiss Me",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0f/6b/92/0f6b92f7-52e1-67e4-6a7b-7196ef793cdc/080688551261.png/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9c/14/fa/9c14fa90-5b98-982a-e2eb-a00e31bde9af/mzaf_16540927855779457207.plus.aac.p.m4a",
+   "ms": 208680,
    "start": 0.0
   },
   {
@@ -452,13 +416,13 @@ window.SHELF_DATA = {
    "start": 0.0
   },
   {
-   "album": "Revolver",
+   "album": "The Beatles (The White Album)",
    "artist": "The Beatles",
-   "song": "Here, There and Everywhere",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/58/4a/10/584a1058-de0a-6a6b-d0bd-da09a028b8bc/00602567705499.rgb.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b6/0c/48/b60c483c-55cd-db4d-bd87-03cdd4f46f89/mzaf_4424978574262499872.plus.aac.p.m4a",
-   "ms": 144880,
-   "start": 0.0
+   "song": "Blackbird",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/fa/5b/89/fa5b898d-bad6-e053-4195-260e5c74f2bb/00602567725466.rgb.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d7/a8/7c/d7a87c46-c7c1-ad50-f7df-d69f9e5c7b30/mzaf_2918272753652652091.plus.aac.p.m4a",
+   "ms": 138387,
+   "start": 4.2
   }
  ],
  "final": {
