@@ -18,9 +18,22 @@ const TYPES = [
   "video/webm",
 ];
 
+// Is the microphone already allowed for this page? "granted", "prompt" or "denied".
+export async function micPermission() {
+  try { return (await navigator.permissions.query({ name: "microphone" })).state; }
+  catch { return "prompt"; }
+}
+// Opens the microphone. Shows Chrome's permission prompt the first time.
+export function openMic() {
+  return navigator.mediaDevices.getUserMedia({
+    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+  });
+}
+
+// mic: an open microphone stream, or null for music only.
 // songs: a function giving every song player made so far.
 // tell: shows a message on the page. done: called when the recording ends.
-export async function startRecording({ songs, tell, done }) {
+export async function startRecording({ mic, songs, tell, done }) {
   if (rec) return true;
   const ac = unlockAudio();
 
@@ -35,17 +48,9 @@ export async function startRecording({ songs, tell, done }) {
       monitorTypeSurfaces: "exclude",
     });
   } catch {
+    mic?.getTracks().forEach((t) => t.stop());
     tell("Recording didn't start. When Chrome asks what to share, choose this tab.");
     return false;
-  }
-
-  let mic = null;
-  try {
-    mic = await navigator.mediaDevices.getUserMedia({
-      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-    });
-  } catch {
-    tell("The microphone is blocked, so this recording has the music only. Allow the microphone in the address bar to add your voice.");
   }
 
   // Sound: everything the page plays, plus your voice. The mic only goes to the

@@ -1,6 +1,6 @@
 import { startHands, HAND_LINKS } from "./hands.js";
 import { unlockAudio, thud, route } from "./sound.js";
-import { canRecord, recording, elapsed, startRecording, stopRecording } from "./record.js";
+import { canRecord, recording, elapsed, startRecording, stopRecording, micPermission, openMic } from "./record.js";
 import { woodTexture } from "./wood.js";
 
 const C = window.SHELF_CONFIG;
@@ -872,13 +872,18 @@ $("#start").addEventListener("click", async () => {
 });
 
 addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
-addEventListener("pointerdown", (e) => { if (e.target.closest(".start, .bar")) return;
+addEventListener("pointerdown", (e) => { if (e.target.closest(".start, .bar, .mic")) return;
   if (waitingForSnap) { snapDrop(e.clientX, e.clientY); return; } // a click works as a snap
   mouse.x = e.clientX; mouse.y = e.clientY; mouse.down = true; mouse.pressed = true; mouse.px = e.clientX; mouse.py = e.clientY; });
 addEventListener("pointerup", () => (mouse.down = false));
 
 addEventListener("keydown", (e) => {
   const k = e.key.toLowerCase();
+  // While the mic popup is open, R presses its main button and other keys are left to the popup.
+  if ($("#mic").open) {
+    if (k === "r" && !e.repeat) { e.preventDefault(); toggleRecording(); }
+    return;
+  }
   const onCtl = e.target.closest?.("[data-ctl]");
   if (onCtl && (k === "enter" || k === " ")) { e.preventDefault(); press(onCtl.dataset.ctl); return; }
   if (onCtl === ctl.pitch && (k === "arrowup" || k === "arrowdown")) {
@@ -944,10 +949,27 @@ function showRecording() {
 }
 async function toggleRecording() {
   if (recBtn.disabled) return; // already asking Chrome
+  if (micDlg.open) { micGo.click(); return; }
   if (recording()) { stopRecording(); return; }
+  // Mic already allowed: start straight away. Otherwise ask first.
+  const state = await micPermission();
+  if (state === "granted") {
+    let mic = null;
+    try { mic = await openMic(); } catch {}
+    if (mic) { begin(mic); return; }
+  }
+  micUi(state === "denied" ? "blocked" : "ask");
+  micDlg.showModal();
+}
+recBtn.addEventListener("click", toggleRecording);
+
+async function begin(mic) {
+  micStream = null; // the recording owns it now
+  if (micDlg.open) micDlg.close();
   $("#notice").textContent = "";
   recBtn.disabled = true;
   await startRecording({
+    mic,
     songs: () => players.values(),
     tell: (m) => { $("#notice").textContent = m; },
     done: showRecording,
@@ -956,7 +978,68 @@ async function toggleRecording() {
   showRecording();
   idle(); // hide the buttons straight away so they're not in the video
 }
-recBtn.addEventListener("click", toggleRecording);
+
+// The mic popup: allow the microphone, see it working, then start.
+const micDlg = $("#mic"), micGo = $("#mic-go"), micSkip = $("#mic-skip");
+const MIC_STEPS = {
+  ask: ["Record with your voice?",
+    "Allow the microphone and your voice is recorded together with the music. Your voice only goes into the video, not out of your speakers.",
+    "Allow microphone"],
+  ready: ["Microphone is on",
+    "Say something and watch the bar move. Then start recording, and pick this tab when Chrome asks what to share.",
+    "Start recording"],
+  blocked: ["Microphone is blocked",
+    "Click the icon at the left of the address bar, set Microphone to Allow, then try again. Or record the music only.",
+    "Try again"],
+};
+let micStep = "ask", micStream = null, meter = null;
+function micUi(step) {
+  micStep = step;
+  const [title, text, go] = MIC_STEPS[step];
+  $("#mic-title").textContent = title;
+  $("#mic-text").textContent = text;
+  micGo.textContent = go;
+  micSkip.hidden = step === "ready";
+  $("#mic-meter").hidden = step !== "ready";
+}
+async function askForMic() {
+  micGo.disabled = true;
+  try {
+    micStream = await openMic();
+    micUi("ready");
+    showLevel();
+  } catch {
+    micUi("blocked");
+  }
+  micGo.disabled = false;
+  micGo.focus();
+}
+function showLevel() {
+  const ac = unlockAudio();
+  const an = ac.createAnalyser();
+  an.fftSize = 512;
+  const src = ac.createMediaStreamSource(micStream);
+  src.connect(an);
+  const d = new Uint8Array(an.fftSize);
+  const fill = $("#mic-meter i");
+  const tick = () => {
+    an.getByteTimeDomainData(d);
+    let peak = 0;
+    for (const v of d) peak = Math.max(peak, Math.abs(v - 128));
+    fill.style.transform = `scaleX(${Math.min(1, peak / 48).toFixed(3)})`;
+    meter.raf = requestAnimationFrame(tick);
+  };
+  meter = { src, raf: 0 };
+  tick();
+}
+micGo.addEventListener("click", () => (micStep === "ready" ? begin(micStream) : askForMic()));
+micSkip.addEventListener("click", () => { micStream?.getTracks().forEach((t) => t.stop()); begin(null); });
+$("#mic-cancel").addEventListener("click", () => micDlg.close());
+micDlg.addEventListener("close", () => {
+  if (meter) { cancelAnimationFrame(meter.raf); meter.src.disconnect(); meter = null; }
+  micStream?.getTracks().forEach((t) => t.stop()); // closed without recording
+  micStream = null;
+});
 
 // The buttons fade away when the mouse is still, so they stay out of your videos.
 let idleTimer = 0;

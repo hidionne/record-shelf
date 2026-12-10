@@ -68,6 +68,17 @@
     <button type="button" id="rec" aria-pressed="false"><b></b><span>Record</span></button>
   </nav>
 
+  <dialog class="mic" id="mic" aria-labelledby="mic-title" aria-describedby="mic-text">
+    <h2 id="mic-title">Record with your voice?</h2>
+    <p id="mic-text"></p>
+    <div class="meter" id="mic-meter" hidden><i></i></div>
+    <div class="mic-actions">
+      <button type="button" class="primary" id="mic-go">Allow microphone</button>
+      <button type="button" id="mic-skip">Music only</button>
+      <button type="button" id="mic-cancel">Cancel</button>
+    </div>
+  </dialog>
+
   <button class="start" id="start" type="button">Start camera</button>
   <p class="notice" id="notice" role="alert"></p>
 

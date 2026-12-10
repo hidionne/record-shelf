@@ -34,7 +34,9 @@ The mouse works the same way (click and drag) if your hand isn't in view.
 ## Full screen and recording (top left)
 
 - **Full screen** (or F) fills the screen. Go full screen first, then record.
-- **Record** (or R) asks Chrome what to share: pick this tab. Then allow the microphone.
+- **Record** (or R) first opens a popup to allow the microphone, with a bar that moves
+  when you talk. Press **Start recording** (or R again), then pick this tab when Chrome
+  asks what to share. Once the mic is allowed, R starts recording straight away.
   The video has the music, the landing sounds and your voice mixed together.
   Your voice only goes into the video, not out of your speakers.
 - The two buttons fade out when the mouse is still, so they stay out of the video.

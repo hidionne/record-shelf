@@ -289,6 +289,31 @@ body.hand { cursor: none; }
 @keyframes rec { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { #rec.on b { animation: none; } }
 
+/* ---------- Mic popup ---------- */
+.mic {
+  margin: auto; width: min(380px, 90vw);
+  padding: 22px 22px 18px; border: 0; border-radius: 14px;
+  background: rgb(20 18 16 / .92); backdrop-filter: blur(12px);
+  color: #fff; font: inherit;
+}
+.mic::backdrop { background: rgb(0 0 0 / .45); }
+.mic h2 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+.mic p { font-size: 14px; line-height: 1.5; color: rgb(255 255 255 / .8); }
+.meter { height: 6px; margin-top: 16px; border-radius: 3px; overflow: hidden; background: rgb(255 255 255 / .15); }
+.meter[hidden] { display: none; }
+.meter i { display: block; height: 100%; background: #7ddc8a; transform-origin: left; transform: scaleX(0); }
+.mic-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.mic button {
+  font: inherit; font-size: 14px; font-weight: 600; color: #fff; cursor: pointer;
+  padding: 9px 16px; border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / .28); background: transparent;
+}
+.mic button[hidden] { display: none; }
+.mic button.primary { background: #fff; border-color: #fff; color: #111; }
+.mic button:disabled { opacity: .6; cursor: wait; }
+.mic button:focus-visible { outline: 2px solid #ffd27a; outline-offset: 3px; }
+#mic-cancel { margin-left: auto; border-color: transparent; color: rgb(255 255 255 / .7); }
+
 /* ---------- Start and help ---------- */
 .start {
   position: fixed; left: 50%; top: 42%; translate: -50% -50%; z-index: 20;
