@@ -1,11 +1,5 @@
 // Things you might want to change for the reel.
 window.SHELF_CONFIG = {
-  // After this many records have played, the final record
-  // (The Art of Loving, I've Seen It) drops onto the shelf.
-  finalAfter: 3,
-  // How long after the last of those starts playing before it drops (ms).
-  finalDropDelay: 2500,
-
   // Records fall when you snap your fingers (middle finger meets thumb).
   // Set to false to have them fall by themselves after dropDelay.
   dropOnSnap: true,
@@ -20,6 +14,12 @@ window.SHELF_CONFIG = {
   sweepHold: 220,
   // How long (ms) your finger must stay on a record before it can be picked up.
   pickDelay: 150,
+
+  // These songs always land in the middle of the shelf, left to right in this order,
+  // so you can pick one up first. Use the song names from albums.txt.
+  featured: ["I Thought I Saw Your Face Today", "Cigarette Daydreams", "How To Live"],
+  // How many records apart they sit (1 = right next to each other).
+  featuredGap: 3,
 
   // Angle the records lean on the shelf. 90 = only the spine shows, 0 = cover faces you.
   shelfAngle: 76,

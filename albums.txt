@@ -3,7 +3,7 @@
 # where the song starts, in seconds into Apple's 30-second preview.
 # A few artists (Lizzy McAlpine, The Marías, The Beatles) get more than two; Steve Lacy stays off.
 # The shelf is shuffled every time so the same artist never sits close together.
-FINAL: The Art of Loving — Olivia Dean — I've Seen It
+The Art of Loving — Olivia Dean — I've Seen It
 Pure Heroine — Lorde — Ribs
 Volume One — She & Him — I Thought I Saw Your Face Today
 Synchronicity — The Police — Every Breath You Take
@@ -35,7 +35,7 @@ COLOR OUTSIDE THE LINES — CORTIS — JoyRide
 Currents — Tame Impala — Yes I'm Changing
 light — wave to earth — light
 Wasteland, Baby! — Hozier — Would That I
-Ghost — Sky Ferreira — Everything Is Embarrassing
+Night Time, My Time — Sky Ferreira — Everything Is Embarrassing
 The Great Divide — Noah Kahan — End of August
 Everybody Else Is Doing It, So Why Can't We? — The Cranberries — Dreams
 How To Live — Del Water Gap — How To Live

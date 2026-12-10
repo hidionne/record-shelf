@@ -2,8 +2,7 @@
 
 Your camera fills a landscape screen. Records fall from the top and land on a shelf along the
 bottom third. You point at them with your hand, pinch one to pick it up, lift it and let go to play
-it as a spinning vinyl. After three records, The Art of Loving drops onto the shelf; play it fourth
-for I've Seen It.
+it as a spinning vinyl.
 
 ## Run it
 
@@ -44,11 +43,11 @@ The mouse works the same way (click and drag) if your hand isn't in view.
   The video saves to your Downloads as an MP4.
 
 ## Keys
-R start or stop recording · X clear the shelf (then snap to drop them) · D drop the records · N drop the last record now ·
+R start or stop recording · X clear the shelf (then snap to drop them) · D drop the records ·
 ← → then Enter play without your hand · C hide the controls · S landing and needle sounds · T song name ·
 K hand dots · F full screen · H help
 
 ## Changing things
-- `config.js`: lean angle, when the final record drops, sounds and song name on or off
+- `config.js`: the songs that land in the middle, lean angle, sounds and song name on or off
 - `albums.txt`: the records (`Album — Artist — Song`), then run `python3 tools/build_data.py`. It listens to each 30-second preview and starts the song at its biggest part (saved in `tools/hooks.json`). To pick the start yourself, add seconds into the preview as a fourth field: `Angel — Lizzy McAlpine — Over country — 8.5`. The shelf is shuffled each time so the same artist never sits close together
   Gracie Abrams' *Daughter from Hell* is always left out.

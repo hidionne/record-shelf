@@ -73,6 +73,20 @@ function makeRecord(album) {
 }
 
 // Shuffle so the same artist never sits within a few records of itself (the shelf loops).
+// Shuffle, then put the featured songs in the middle of the shelf, a few records
+// apart, in the order config.js lists them, so they're easy to find and pick up.
+function shelfOrder(list) {
+  const key = (s) => String(s).toLowerCase().trim();
+  const wanted = (C.featured || []).map(key);
+  const featured = wanted.map((w) => list.find((r) => key(r.song) === w)).filter(Boolean);
+  const rest = spreadShuffle(list.filter((r) => !featured.includes(r)));
+  const gap = Math.max(1, C.featuredGap ?? 3);
+  const total = rest.length + featured.length;
+  const first = Math.round((total - 1) / 2 - ((featured.length - 1) * gap) / 2);
+  featured.forEach((r, n) => rest.splice(Math.max(0, first + n * gap), 0, r));
+  return rest;
+}
+
 function spreadShuffle(list, minGap = 5) {
   let best = list, bestScore = -1;
   for (let attempt = 0; attempt < 400; attempt++) {
@@ -97,13 +111,10 @@ function spreadShuffle(list, minGap = 5) {
 }
 
 let records = [];
-let finalRec = null;
 let shelf = [];
 let held = null;
 let hover = -1;
 let keyHover = -1;
-let plays = 0;
-let finalDropped = false;
 let timers = [];
 let sounds = C.landingSounds;
 let showName = C.showSongName;
@@ -153,16 +164,6 @@ function dropAll(delay) {
   });
 }
 
-function dropFinal() {
-  if (finalDropped || !finalRec) return;
-  finalDropped = true;
-  const i = nearestSlot(W * 0.5);
-  shelf.splice(i, 0, finalRec);
-  finalRec.home = i;
-  finalRec.state = "drop";
-  finalRec.drop = { t0: performance.now(), dur: 1150, sx: baseX(i), sy: -P * 0.7, rz0: rand(-14, 14), ry0: 0, s0: kShelf * 2.3 };
-}
-
 function putBack(r) {
   r.state = "shelf";
   const i = clamp(r.home ?? shelf.length, 0, shelf.length);
@@ -180,13 +181,11 @@ function reset() {
   deck.motor = false;
   for (const d of discs) { d.rec = null; d.out = false; d.op = 0; }
   caption.classList.remove("on");
-  records = spreadShuffle(DATA.albums).map(makeRecord);
-  finalRec = DATA.final ? makeRecord(DATA.final) : null;
+  // Every record falls together when you snap, I've Seen It included.
+  records = shelfOrder(DATA.final ? [...DATA.albums, DATA.final] : DATA.albums).map(makeRecord);
   shelf = records.slice();
   held = null;
   hover = keyHover = -1;
-  plays = 0;
-  finalDropped = false;
   // With the camera on, the records wait for you to snap your fingers.
   waitingForSnap = C.dropOnSnap !== false && !!cam.srcObject && handsOk;
   if (!waitingForSnap) dropAll(C.dropDelay * 1000);
@@ -282,8 +281,6 @@ function startPlay(r) {
   caption.append(b, s);
   caption.classList.toggle("on", showName);
 
-  plays++;
-  if (plays === C.finalAfter) later(dropFinal, C.finalDropDelay);
 }
 
 // Taking the record off: sound stops at once, arm swings home, vinyl tucks back in.
@@ -671,7 +668,7 @@ function frame(now) {
       if (k >= 1) {
         r.state = "shelf";
         r.bounce = S * 0.09;
-        if (sounds) thud(r === finalRec ? 1.4 : rand(0.6, 1));
+        if (sounds) thud(rand(0.6, 1));
       }
     } else if (r.state === "shelf") {
       r.el.classList.add("shown");
@@ -705,7 +702,7 @@ function frame(now) {
     r0.z += (0 - r0.z) * 0.2;
   }
 
-  for (const r of [...records, finalRec]) {
+  for (const r of records) {
     if (!r || !r.el.classList.contains("shown")) continue;
     const tf = `translate3d(${(r.x - P / 2).toFixed(1)}px, ${(r.y - P / 2).toFixed(1)}px, ${r.z.toFixed(1)}px) rotateZ(${r.rz.toFixed(2)}deg) rotateY(${r.ry.toFixed(2)}deg) scale3d(${r.s.toFixed(4)}, ${r.s.toFixed(4)}, ${r.s.toFixed(4)})`;
     if (tf !== r.tf) { r.el.style.transform = tf; r.tf = tf; }
@@ -908,7 +905,6 @@ addEventListener("keydown", (e) => {
   else if (k === "r") { if (!e.repeat) toggleRecording(); }
   else if (k === "x") reset();
   else if (k === "d") snapDrop(W / 2, H / 2);
-  else if (k === "n") dropFinal();
   else if (k === "c") $("#controls").classList.toggle("hidden");
   else if (k === "s") sounds = !sounds;
   else if (k === "t") { showName = !showName; caption.classList.toggle("on", showName && !!deck.active); }

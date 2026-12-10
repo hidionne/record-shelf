@@ -2,6 +2,15 @@
 window.SHELF_DATA = {
  "albums": [
   {
+   "album": "The Art of Loving",
+   "artist": "Olivia Dean",
+   "song": "I've Seen It",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/08/e2/21/08e22164-7c0b-1522-818f-e0e74f62dc49/25UMGIM69703.rgb.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c9/6e/06/c96e06c5-6032-5ed3-2751-06d81037d7a7/mzaf_12345235615752231810.plus.aac.p.m4a",
+   "ms": 126000,
+   "start": 0.0
+  },
+  {
    "album": "Pure Heroine",
    "artist": "Lorde",
    "song": "Ribs",
@@ -281,11 +290,11 @@ window.SHELF_DATA = {
    "start": 9.2
   },
   {
-   "album": "Ghost - EP",
+   "album": "Night Time, My Time",
    "artist": "Sky Ferreira",
    "song": "Everything Is Embarrassing",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a9/9d/e7/a99de709-bea8-b508-af8d-4dbda83e30ca/13UABIM48967.rgb.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/af/56/67/af56677e-af4c-6c25-6073-4096ed62c3d1/mzaf_6918822974540301335.plus.aac.p.m4a",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/45/2d/81/452d817e-16cb-d888-102c-1d722d8465b8/13UAAIM08831.rgb.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b4/ab/1e/b4ab1ea0-42ff-a223-b223-a81ece0cebf5/mzaf_1620438220291445503.plus.aac.p.m4a",
    "ms": 249040,
    "start": 0.0
   },
@@ -293,8 +302,8 @@ window.SHELF_DATA = {
    "album": "The Great Divide",
    "artist": "Noah Kahan",
    "song": "End of August",
-   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e0/53/5b/e0535bb5-a269-8cc4-e12f-589e26809569/26UMGIM02802.rgb.jpg/1000x1000bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b7/a4/ca/b7a4caa5-b6d3-8943-0ff7-63e3faded8c8/mzaf_3923063516595127744.plus.aac.p.m4a",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9a/9c/40/9a9c40b0-0ef2-5bc5-6c25-250862e48f77/26UMGIM02802.rgb.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/69/70/6f/69706f13-ac70-85b1-5698-ad2b2bce6476/mzaf_12395115882419941875.plus.aac.p.m4a",
    "ms": 317233,
    "start": 0.0
   },
@@ -542,13 +551,5 @@ window.SHELF_DATA = {
    "start": 0.0
   }
  ],
- "final": {
-  "album": "The Art of Loving",
-  "artist": "Olivia Dean",
-  "song": "I've Seen It",
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/08/e2/21/08e22164-7c0b-1522-818f-e0e74f62dc49/25UMGIM69703.rgb.jpg/1000x1000bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c9/6e/06/c96e06c5-6032-5ed3-2751-06d81037d7a7/mzaf_12345235615752231810.plus.aac.p.m4a",
-  "ms": 126000,
-  "start": 0.0
- }
+ "final": null
 };
