@@ -21,6 +21,19 @@ window.SHELF_CONFIG = {
   // How many records apart they sit (1 = right next to each other).
   featuredGap: 3,
 
+  // The picks version: open the page with ?picks on the end of the address
+  // (hidionne.github.io/record-shelf/?picks). Anything here replaces the setting above.
+  picks: {
+    // Always in these spots, left to right in this order.
+    featured: [
+      "Every Breath You Take", "Cigarette Daydreams", "Not a Lot, Just Forever",
+      "How To Live", "I've Seen It", "Over Country", "Dreams",
+    ],
+    featuredGap: 6,
+    // Only these songs can be picked up and played. Every record still turns when you swipe.
+    onlyFeatured: true,
+  },
+
   // Angle the records lean on the shelf. 90 = only the spine shows, 0 = cover faces you.
   shelfAngle: 76,
 

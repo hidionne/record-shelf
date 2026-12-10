@@ -131,30 +131,34 @@ def build(line):
 
 
 def main():
-    final, albums, notes = None, [], []
+    final, albums, picks_only, notes = None, [], [], []
     for raw in (ROOT / "albums.txt").read_text().splitlines():
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
         is_final = line.startswith("FINAL:")
-        rec, note = build(line.removeprefix("FINAL:").strip())
+        # "PICKS:" records are only on the shelf in the ?picks version of the page.
+        is_picks = line.startswith("PICKS:")
+        rec, note = build(line.removeprefix("FINAL:").removeprefix("PICKS:").strip())
         if note:
             notes.append(note)
         if not rec:
             continue
         if is_final:
             final = rec
+        elif is_picks:
+            picks_only.append(rec)
         else:
             albums.append(rec)
-        print(f"  {'FINAL ' if is_final else ''}{rec['album']} / {rec['song']}")
+        print(f"  {'FINAL ' if is_final else 'PICKS ' if is_picks else ''}{rec['album']} / {rec['song']}")
 
     print("Finding the catchiest part of each preview…")
-    hooks.starts_for(albums + ([final] if final else []))
+    hooks.starts_for(albums + picks_only + ([final] if final else []))
     (ROOT / "data.js").write_text(
         "// Made by tools/build_data.py from albums.txt. Rerun the script instead of editing.\n"
-        "window.SHELF_DATA = " + json.dumps({"albums": albums, "final": final}, indent=1, ensure_ascii=False) + ";\n"
+        "window.SHELF_DATA = " + json.dumps({"albums": albums, "picksOnly": picks_only, "final": final}, indent=1, ensure_ascii=False) + ";\n"
     )
-    print(f"{len(albums)} records on the shelf, final: {final and final['song']}")
+    print(f"{len(albums)} records on the shelf, {len(picks_only)} more in the ?picks version, final: {final and final['song']}")
     for n in notes + notes_later:
         print(" !", n)
 

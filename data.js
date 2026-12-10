@@ -551,5 +551,16 @@ window.SHELF_DATA = {
    "start": 0.0
   }
  ],
+ "picksOnly": [
+  {
+   "album": "songs",
+   "artist": "Adrianne Lenker",
+   "song": "not a lot, just forever",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/70/f0/a6/70f0a6a5-cd71-9da2-174b-41927d331cdd/cover.jpg/1000x1000bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/44/71/5d/44715d33-32d6-b7a6-d481-b93ce3769d88/mzaf_5259440883331005841.plus.aac.p.m4a",
+   "ms": 250198,
+   "start": 0.0
+  }
+ ],
  "final": null
 };

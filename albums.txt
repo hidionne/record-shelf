@@ -3,6 +3,7 @@
 # where the song starts, in seconds into Apple's 30-second preview.
 # A few artists (Lizzy McAlpine, The Marías, The Beatles) get more than two; Steve Lacy stays off.
 # The shelf is shuffled every time so the same artist never sits close together.
+# Lines starting with PICKS: are only on the shelf in the ?picks version of the page.
 The Art of Loving — Olivia Dean — I've Seen It
 Pure Heroine — Lorde — Ribs
 Volume One — She & Him — I Thought I Saw Your Face Today
@@ -64,3 +65,4 @@ At The Beach, In Every Life — Gigi Perez — At The Beach, In Every Life
 Masterpiece — Big Thief — Paul
 Addison — Addison Rae — Diet Pepsi
 Melophobia — Cage the Elephant — Cigarette Daydreams
+PICKS: songs — Adrianne Lenker — not a lot, just forever

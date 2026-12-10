@@ -3,7 +3,10 @@ import { unlockAudio, thud, route } from "./sound.js";
 import { canRecord, recording, elapsed, startRecording, stopRecording, micPermission, openMic } from "./record.js";
 import { woodTexture } from "./wood.js";
 
-const C = window.SHELF_CONFIG;
+// Adding ?picks to the address opens the picks version: its settings in config.js
+// replace the usual ones.
+const PICKS = new URLSearchParams(location.search).has("picks");
+const C = PICKS ? { ...window.SHELF_CONFIG, ...window.SHELF_CONFIG.picks } : window.SHELF_CONFIG;
 const DATA = window.SHELF_DATA;
 const $ = (s) => document.querySelector(s);
 const scene = $("#scene");
@@ -72,14 +75,15 @@ function makeRecord(album) {
   return { ...album, el, state: "hidden", x: 0, y: 0, z: 0, ry: 0, rz: 0, s: 0.5, spread: 0, lift: 0, bounce: 0 };
 }
 
-// Shuffle so the same artist never sits within a few records of itself (the shelf loops).
 // Shuffle, then put the featured songs in the middle of the shelf, a few records
 // apart, in the order config.js lists them, so they're easy to find and pick up.
+// Song names match without brackets or punctuation: "Dreams" finds "Dreams (Remastered 2026)".
+const songKey = (s) => String(s).toLowerCase().replace(/\(.*?\)|\[.*?\]/g, "").replace(/[^a-z0-9]+/g, "");
 function shelfOrder(list) {
-  const key = (s) => String(s).toLowerCase().trim();
-  const wanted = (C.featured || []).map(key);
-  const featured = wanted.map((w) => list.find((r) => key(r.song) === w)).filter(Boolean);
-  const rest = spreadShuffle(list.filter((r) => !featured.includes(r)));
+  const wanted = (C.featured || []).map(songKey);
+  const found = wanted.map((w) => list.find((r) => songKey(r.song) === w)).filter(Boolean);
+  const rest = spreadShuffle(list.filter((r) => !found.includes(r)));
+  const featured = found.map((r) => ({ ...r, featured: true }));
   const gap = Math.max(1, C.featuredGap ?? 3);
   const total = rest.length + featured.length;
   const first = Math.round((total - 1) / 2 - ((featured.length - 1) * gap) / 2);
@@ -182,7 +186,8 @@ function reset() {
   for (const d of discs) { d.rec = null; d.out = false; d.op = 0; }
   caption.classList.remove("on");
   // Every record falls together when you snap, I've Seen It included.
-  records = shelfOrder(DATA.final ? [...DATA.albums, DATA.final] : DATA.albums).map(makeRecord);
+  const list = [...DATA.albums, ...(DATA.final ? [DATA.final] : []), ...(PICKS ? DATA.picksOnly || [] : [])];
+  records = shelfOrder(list).map(makeRecord);
   shelf = records.slice();
   held = null;
   hover = keyHover = -1;
@@ -562,8 +567,10 @@ function isTurned(r) {
 // Pick-up needs the record fully turned AND your finger stopped on it, so a
 // record that's only open because your finger just swept past can't be grabbed.
 let hoverSince = 0, lastHover = -1;
+// In a version with onlyFeatured, only the featured songs can be picked up.
+const pickable = (r) => !!r && (!C.onlyFeatured || r.featured);
 function canPick(i) {
-  return i === hover && isTurned(shelf[i]) && performance.now() - hoverSince >= (C.pickDelay ?? 150);
+  return i === hover && pickable(shelf[i]) && isTurned(shelf[i]) && performance.now() - hoverSince >= (C.pickDelay ?? 150);
 }
 
 function release() {
@@ -895,7 +902,7 @@ addEventListener("keydown", (e) => {
   } else if ((k === "enter" || k === " ") && !e.target.closest("button")) {
     e.preventDefault();
     const i = keyHover >= 0 ? keyHover : hover;
-    if (i >= 0 && shelf[i]?.state === "shelf") {
+    if (i >= 0 && shelf[i]?.state === "shelf" && pickable(shelf[i])) {
       const r = shelf.splice(i, 1)[0];
       r.home = i;
       keyHover = -1;

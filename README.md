@@ -16,6 +16,11 @@ click **Start camera** and allow the camera.
 
 Live version: https://hidionne.github.io/record-shelf/ (updates a minute or so after each push to `main`).
 
+Picks version: https://hidionne.github.io/record-shelf/?picks has seven songs in fixed spots along
+the shelf (Every Breath You Take, Cigarette Daydreams, not a lot, just forever, How To Live,
+I've Seen It, Over country, Dreams), and only those can be picked up and played. Every record
+still turns when you swipe. Change the list under `picks` in `config.js`.
+
 ## Using your hand
 - Snap your fingers (middle finger meets thumb) to make the records fall onto the shelf. A click or the D key does the same
 - Sweep your index finger along the shelf: the records turn to face you in a wave as you pass. To pick one up, stop on it (it turns all the way round) and pinch. A pinch while you're still sweeping won't grab anything. `sweepHold` and `pickDelay` in config.js tune this
