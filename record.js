@@ -10,6 +10,7 @@ export const recording = () => !!rec;
 export const elapsed = () => (rec ? (performance.now() - rec.t0) / 1000 : 0);
 
 const TYPES = [
+  "video/mp4;codecs=avc1.64002a,mp4a.40.2", // H.264 level 4.2: 1080p at 60fps
   "video/mp4;codecs=avc1.640028,mp4a.40.2",
   "video/mp4;codecs=avc1,mp4a.40.2",
   "video/mp4",
@@ -40,7 +41,7 @@ export async function startRecording({ mic, songs, tell, done }) {
   let screen;
   try {
     screen = await navigator.mediaDevices.getDisplayMedia({
-      video: { frameRate: 30 },
+      video: { frameRate: { ideal: 60, max: 60 } },
       audio: false,
       preferCurrentTab: true,
       selfBrowserSurface: "include",
@@ -61,43 +62,67 @@ export async function startRecording({ mic, songs, tell, done }) {
   micNode?.connect(mix);
 
   // Picture: copy the tab onto a canvas that keeps one size for the whole video,
-  // so going in or out of full screen doesn't break the file.
-  const src = document.createElement("video");
-  src.muted = true;
-  src.playsInline = true;
-  src.srcObject = screen;
-  await src.play().catch(() => {});
-  await new Promise((ok) => (src.videoWidth ? ok() : src.addEventListener("loadedmetadata", ok, { once: true })));
-  const fit = Math.min(1, 1920 / Math.max(src.videoWidth, src.videoHeight));
+  // so going in or out of full screen doesn't break the file. Every captured frame
+  // is copied once and handed to the recorder straight away, so none are skipped.
+  const track = screen.getVideoTracks()[0];
   const canvas = document.createElement("canvas");
-  canvas.width = Math.round((src.videoWidth * fit) / 2) * 2;
-  canvas.height = Math.round((src.videoHeight * fit) / 2) * 2;
   const g = canvas.getContext("2d", { alpha: false });
+  const picture = canvas.captureStream(0).getVideoTracks()[0];
   let live = true;
-  const draw = () => {
-    if (!live) return;
-    const vw = src.videoWidth, vh = src.videoHeight;
-    if (vw && vh) {
-      const s = Math.min(canvas.width / vw, canvas.height / vh);
-      const w = vw * s, h = vh * s;
-      if (w < canvas.width - 1 || h < canvas.height - 1) { g.fillStyle = "#000"; g.fillRect(0, 0, canvas.width, canvas.height); }
-      g.drawImage(src, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+  let sized = false;
+  const copy = (img, vw, vh) => {
+    if (!vw || !vh) return;
+    if (!sized) {
+      const fit = Math.min(1, 1920 / Math.max(vw, vh));
+      canvas.width = Math.round((vw * fit) / 2) * 2;
+      canvas.height = Math.round((vh * fit) / 2) * 2;
+      sized = true;
     }
-    if (src.requestVideoFrameCallback) src.requestVideoFrameCallback(draw);
-    else requestAnimationFrame(draw);
+    const s = Math.min(canvas.width / vw, canvas.height / vh);
+    const w = vw * s, h = vh * s;
+    if (w < canvas.width - 1 || h < canvas.height - 1) { g.fillStyle = "#000"; g.fillRect(0, 0, canvas.width, canvas.height); }
+    g.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+    picture.requestFrame();
   };
-  draw();
+  let stopPicture = () => {};
+  if ("MediaStreamTrackProcessor" in window) {
+    const reader = new MediaStreamTrackProcessor({ track }).readable.getReader();
+    stopPicture = () => reader.cancel().catch(() => {});
+    const first = await reader.read();
+    if (!first.done) { copy(first.value, first.value.displayWidth, first.value.displayHeight); first.value.close(); }
+    (async () => {
+      while (live) {
+        const { value: f, done } = await reader.read().catch(() => ({ done: true }));
+        if (done) break;
+        if (live) copy(f, f.displayWidth, f.displayHeight);
+        f.close();
+      }
+    })();
+  } else {
+    // Older browsers: a hidden video element, one copy per new frame.
+    const src = document.createElement("video");
+    src.muted = true;
+    src.playsInline = true;
+    src.srcObject = screen;
+    await src.play().catch(() => {});
+    await new Promise((ok) => (src.videoWidth ? ok() : src.addEventListener("loadedmetadata", ok, { once: true })));
+    const draw = () => {
+      if (!live) return;
+      copy(src, src.videoWidth, src.videoHeight);
+      if (src.requestVideoFrameCallback) src.requestVideoFrameCallback(draw);
+      else requestAnimationFrame(draw);
+    };
+    draw();
+  }
 
-  const out = new MediaStream([
-    ...canvas.captureStream(30).getVideoTracks(),
-    ...mix.stream.getAudioTracks(),
-  ]);
+  const out = new MediaStream([picture, ...mix.stream.getAudioTracks()]);
   const mimeType = TYPES.find((t) => MediaRecorder.isTypeSupported(t)) || "";
-  const mr = new MediaRecorder(out, { mimeType, videoBitsPerSecond: 12e6, audioBitsPerSecond: 192e3 });
+  const mr = new MediaRecorder(out, { mimeType, videoBitsPerSecond: 16e6, audioBitsPerSecond: 192e3 });
   const chunks = [];
   mr.ondataavailable = (e) => e.data.size && chunks.push(e.data);
   mr.onstop = () => {
     live = false;
+    stopPicture();
     screen.getTracks().forEach((t) => t.stop());
     mic?.getTracks().forEach((t) => t.stop());
     out.getTracks().forEach((t) => t.stop());
@@ -108,7 +133,7 @@ export async function startRecording({ mic, songs, tell, done }) {
     done?.();
   };
   // Chrome's own "Stop sharing" button ends the recording too.
-  screen.getVideoTracks()[0].addEventListener("ended", stopRecording);
+  track.addEventListener("ended", stopRecording);
   mr.start(1000);
   rec = { mr, t0: performance.now(), mic: !!mic };
   return true;
