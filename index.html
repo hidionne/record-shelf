@@ -60,6 +60,14 @@
 
   <canvas id="ink" aria-hidden="true"></canvas>
 
+  <nav class="bar" id="bar" aria-label="Full screen and recording">
+    <button type="button" id="full" aria-pressed="false">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg>
+      <span>Full screen</span>
+    </button>
+    <button type="button" id="rec" aria-pressed="false"><b></b><span>Record</span></button>
+  </nav>
+
   <button class="start" id="start" type="button">Start camera</button>
   <p class="notice" id="notice" role="alert"></p>
 
@@ -75,6 +83,7 @@
       <li><kbd>T</kbd> song name on or off</li>
       <li><kbd>K</kbd> hand dots on or off</li>
       <li><kbd>F</kbd> full screen</li>
+      <li>Record saves a video of this tab with the music and your mic</li>
       <li><kbd>H</kbd> close this</li>
     </ul>
   </aside>

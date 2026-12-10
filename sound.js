@@ -1,16 +1,41 @@
-// Soft cardboard thud for a record landing on the shelf.
-let ctx;
+// Every sound on the page goes through one bus, so a recording can listen to all of it.
+let ctx, bus;
 export function unlockAudio() {
-  ctx ||= new AudioContext();
+  if (!ctx) {
+    ctx = new AudioContext();
+    bus = ctx.createGain();
+    bus.connect(ctx.destination);
+  }
   if (ctx.state === "suspended") ctx.resume();
+  return ctx;
 }
+
+// Send a song player through the bus. Once sent, it stays sent.
+const routed = new WeakSet();
+export function route(el) {
+  unlockAudio();
+  if (routed.has(el)) return;
+  routed.add(el);
+  ctx.createMediaElementSource(el).connect(bus);
+}
+
+// A copy of everything on the bus, as a stream a recorder can use.
+export function tap() {
+  unlockAudio();
+  const d = ctx.createMediaStreamDestination();
+  bus.connect(d);
+  return d;
+}
+export function untap(d) { try { bus.disconnect(d); } catch {} }
+
+// Soft cardboard thud for a record landing on the shelf.
 
 export function thud(strength = 1) {
   if (!ctx) return;
   const t = ctx.currentTime;
   const out = ctx.createGain();
   out.gain.value = 0.22 * strength;
-  out.connect(ctx.destination);
+  out.connect(bus);
 
   // Body: a short falling low tone.
   const osc = ctx.createOscillator();

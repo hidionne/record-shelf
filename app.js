@@ -1,5 +1,6 @@
 import { startHands, HAND_LINKS } from "./hands.js";
-import { unlockAudio, thud } from "./sound.js";
+import { unlockAudio, thud, route } from "./sound.js";
+import { canRecord, recording, elapsed, startRecording, stopRecording } from "./record.js";
 import { woodTexture } from "./wood.js";
 
 const C = window.SHELF_CONFIG;
@@ -204,7 +205,9 @@ function player(r) {
     a.preload = "auto";
     a.preservesPitch = false;
     a.webkitPreservesPitch = false;
+    a.crossOrigin = "anonymous"; // lets a recording hear it
     a.src = r.preview;
+    if (recording()) route(a);
     const toHook = () => { a.currentTime = r.start || 0; };
     a.addEventListener("loadedmetadata", toHook, { once: true });
     // At the end of the 30-second clip, go back to the catchy part.
@@ -869,7 +872,7 @@ $("#start").addEventListener("click", async () => {
 });
 
 addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
-addEventListener("pointerdown", (e) => { if (e.target.closest(".start")) return;
+addEventListener("pointerdown", (e) => { if (e.target.closest(".start, .bar")) return;
   if (waitingForSnap) { snapDrop(e.clientX, e.clientY); return; } // a click works as a snap
   mouse.x = e.clientX; mouse.y = e.clientY; mouse.down = true; mouse.pressed = true; mouse.px = e.clientX; mouse.py = e.clientY; });
 addEventListener("pointerup", () => (mouse.down = false));
@@ -905,8 +908,64 @@ addEventListener("keydown", (e) => {
   else if (k === "t") { showName = !showName; caption.classList.toggle("on", showName && !!deck.active); }
   else if (k === "k") showDots = !showDots;
   else if (k === "h") $("#help").hidden = !$("#help").hidden;
-  else if (k === "f") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  else if (k === "f") toggleFullscreen();
 });
+
+/* ---------- Full screen and recording ---------- */
+const bar = $("#bar"), fullBtn = $("#full"), recBtn = $("#rec");
+function toggleFullscreen() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen().catch(() => {});
+}
+fullBtn.hidden = !document.fullscreenEnabled;
+recBtn.hidden = !canRecord();
+fullBtn.addEventListener("click", toggleFullscreen);
+addEventListener("fullscreenchange", () => {
+  const on = !!document.fullscreenElement;
+  fullBtn.setAttribute("aria-pressed", on);
+  fullBtn.querySelector("span").textContent = on ? "Exit full screen" : "Full screen";
+});
+
+const recLabel = recBtn.querySelector("span");
+let recTick = 0;
+function showRecording() {
+  const on = recording();
+  recBtn.classList.toggle("on", on);
+  recBtn.setAttribute("aria-pressed", on);
+  clearInterval(recTick);
+  if (!on) { recLabel.textContent = "Record"; return; }
+  const tick = () => {
+    const s = Math.floor(elapsed());
+    recLabel.textContent = `Stop ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  };
+  tick();
+  recTick = setInterval(tick, 500);
+}
+recBtn.addEventListener("click", async () => {
+  if (recording()) { stopRecording(); return; }
+  $("#notice").textContent = "";
+  recBtn.disabled = true;
+  await startRecording({
+    songs: () => players.values(),
+    tell: (m) => { $("#notice").textContent = m; },
+    done: showRecording,
+  });
+  recBtn.disabled = false;
+  showRecording();
+  idle(); // hide the buttons straight away so they're not in the video
+});
+
+// The buttons fade away when the mouse is still, so they stay out of your videos.
+let idleTimer = 0;
+function idle() { clearTimeout(idleTimer); bar.classList.add("idle"); }
+function wake() {
+  bar.classList.remove("idle");
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(idle, recording() ? 1500 : 3000);
+}
+addEventListener("pointermove", wake);
+bar.addEventListener("focusin", wake);
+wake();
 
 addEventListener("resize", measure);
 measure();
