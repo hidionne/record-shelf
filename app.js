@@ -900,7 +900,8 @@ addEventListener("keydown", (e) => {
       place(r);
     }
   }
-  else if (k === "r") reset();
+  else if (k === "r") { if (!e.repeat) toggleRecording(); }
+  else if (k === "x") reset();
   else if (k === "d") snapDrop(W / 2, H / 2);
   else if (k === "n") dropFinal();
   else if (k === "c") $("#controls").classList.toggle("hidden");
@@ -941,7 +942,8 @@ function showRecording() {
   tick();
   recTick = setInterval(tick, 500);
 }
-recBtn.addEventListener("click", async () => {
+async function toggleRecording() {
+  if (recBtn.disabled) return; // already asking Chrome
   if (recording()) { stopRecording(); return; }
   $("#notice").textContent = "";
   recBtn.disabled = true;
@@ -953,7 +955,8 @@ recBtn.addEventListener("click", async () => {
   recBtn.disabled = false;
   showRecording();
   idle(); // hide the buttons straight away so they're not in the video
-});
+}
+recBtn.addEventListener("click", toggleRecording);
 
 // The buttons fade away when the mouse is still, so they stay out of your videos.
 let idleTimer = 0;

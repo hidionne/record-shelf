@@ -34,15 +34,15 @@ The mouse works the same way (click and drag) if your hand isn't in view.
 ## Full screen and recording (top left)
 
 - **Full screen** (or F) fills the screen. Go full screen first, then record.
-- **Record** asks Chrome what to share: pick this tab. Then allow the microphone.
+- **Record** (or R) asks Chrome what to share: pick this tab. Then allow the microphone.
   The video has the music, the landing sounds and your voice mixed together.
   Your voice only goes into the video, not out of your speakers.
 - The two buttons fade out when the mouse is still, so they stay out of the video.
-  Move the mouse and click **Stop** (or Chrome's own "Stop sharing") to finish.
+  Press R again, click **Stop**, or use Chrome's own "Stop sharing" to finish.
   The video saves to your Downloads as an MP4.
 
 ## Keys
-R clear the shelf (start recording, then snap to drop them) · D drop the records · N drop the last record now ·
+R start or stop recording · X clear the shelf (then snap to drop them) · D drop the records · N drop the last record now ·
 ← → then Enter play without your hand · C hide the controls · S landing and needle sounds · T song name ·
 K hand dots · F full screen · H help
 
